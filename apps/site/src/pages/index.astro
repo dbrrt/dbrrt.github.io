@@ -1,54 +1,96 @@
 ---
+import { getCollection } from "astro:content";
 import Page from "../layouts/Page.astro";
+import { repos } from "../lib/repos";
 
 const root = import.meta.env.BASE_URL;
-const description = "HTTP, a snapshot machine, and URL transfers. Each library has its own page.";
-const projects = [
+const description = "I work on platforms, DevOps, the web, and security.";
+const docs = await getCollection("docs");
+const projects = repos.flatMap((repo) => {
+  const page = docs.find((entry) => entry.id === repo.id || entry.id === `${repo.id}/index`);
+  if (!page) return [];
+  return [
+    {
+      name: repo.id,
+      lang: page.data.lang,
+      href: `${root}${repo.id}/`,
+      about: page.data.description,
+    },
+  ];
+});
+const education = [
   {
-    href: `${root}bolt/`,
-    name: "bolt",
-    about: "HTTP/1.1, HTTP/2, HTTP/3, and gRPC from one handler, in Zig.",
+    place: "M.Sc. Computer Science",
+    when: "University of Southern Brittany · 2014 – 2016",
+    about: "Web, multimedia, and statistics.",
   },
   {
-    href: `${root}zpod/`,
-    name: "zpod",
-    about: "A RISC-V machine that runs one command from a snapshot.",
+    place: "B.Sc. Computer Science",
+    when: "University of Southern Brittany · 2011 – 2014",
+    about: "Theoretical computer science.",
   },
-  {
-    href: `${root}zurl/`,
-    name: "zurl",
-    about: "Fastest library for transferring data with URLs.",
-  },
+];
+const nav = [
+  { href: "#projects", label: "Projects" },
+  { href: "#education", label: "Education" },
 ];
 ---
 
 <Page
-  title="dbrrt"
+  title="David Barrat"
   description={description}
   path="/"
   brand="dbrrt"
   brandHref={root}
   repo="https://github.com/dbrrt"
-  nav={projects.map((project) => ({ href: project.href, label: project.name }))}
-  blurb="Open source libraries, one page each."
-  start={projects.map((project) => ({ href: project.href, label: project.name }))}
+  nav={nav}
+  blurb="Platforms, DevOps, the web, and security."
+  start={nav}
 >
   <section slot="hero" class="hero">
     <div class="wrap hero-copy">
-      <h1>Open source I write.</h1>
+      <h1>I'm David.</h1>
       <p class="lede">{description}</p>
+      <div class="actions">
+        <a class="btn solid" href="#projects">Projects</a>
+        <a class="btn" href="https://github.com/dbrrt">GitHub</a>
+      </div>
     </div>
+  </section>
+
+  <section class="section" id="projects">
     <div class="wrap">
+      <p class="eyebrow">Projects</p>
+      <h2>Open source I write.</h2>
+      <p class="sub">Each repository keeps its documentation. This build fetches it and publishes it here.</p>
       <ul class="projects">
         {projects.map((project) => (
           <li>
             <div class="glass">
-              <a class="glass-pane project" href={project.href}>
-                <span class="eyebrow">Zig</span>
+              <a class="glass-pane project project-link" href={project.href}>
+                {project.lang && <span class="eyebrow">{project.lang}</span>}
                 <strong>{project.name}</strong>
                 <span class="about">{project.about}</span>
               </a>
             </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <div class="wrap">
+      <p class="eyebrow">Education</p>
+      <h2>University of Southern Brittany.</h2>
+      <ul class="rows">
+        {education.map((school) => (
+          <li>
+            <div>
+              <strong>{school.place}</strong>
+              <span class="when">{school.when}</span>
+            </div>
+            <span>{school.about}</span>
           </li>
         ))}
       </ul>

@@ -1,0 +1,5 @@
+{
+  "repos": [
+    { "id": "bolt", "repository": "dbrrt/bolt", "docs": "docs" }
+  ]
+}

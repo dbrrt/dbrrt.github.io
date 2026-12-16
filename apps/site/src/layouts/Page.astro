@@ -50,10 +50,21 @@ const canonical = new URL(path, Astro.site);
       <div class="sky">
         <header class="header">
           <div class="wrap bar">
-            <a class="brand" href={brandHref} aria-label={`${brand} home`}>
-              <Mark />
-              {brand}
-            </a>
+            {brand === "dbrrt" ? (
+              <a class="brand" href={brandHref} aria-label={`${brand} home`}>
+                <Mark />
+                {brand}
+              </a>
+            ) : (
+              <nav class="crumb" aria-label="Breadcrumb">
+                <a href={import.meta.env.BASE_URL}>dbrrt</a>
+                <span class="crumb-sep" aria-hidden="true">&gt;</span>
+                <a class="brand" href={brandHref}>
+                  <Mark />
+                  {brand}
+                </a>
+              </nav>
+            )}
             <nav class="nav">
               {nav.map((item) => <a href={item.href}>{item.label}</a>)}
               <a class="nav-cta" href={repo}>GitHub</a>
