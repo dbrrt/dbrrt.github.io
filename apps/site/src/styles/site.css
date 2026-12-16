@@ -589,6 +589,8 @@ thead th {
 }
 
 @media (min-width: 960px) {
+  .doc { grid-template-columns: 200px minmax(0, 1fr); gap: 48px; }
+  .doc-rail { position: sticky; top: 24px; }
   .split { grid-template-columns: 1fr 1.05fr; gap: 48px; }
   .stage { grid-template-columns: 300px 1fr; }
   .stage-art { display: flex; grid-row: 1; grid-column: 1; }
@@ -626,11 +628,51 @@ thead th {
 
 .section .projects { margin-top: 36px; }
 
+.doc {
+  display: grid;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  font-size: 14px;
+}
+
+.doc-rail a { color: var(--muted); }
+.doc-rail a[aria-current="page"] { color: var(--ink); font-weight: 500; }
+
+.doc-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.doc-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0 0 0 0.8rem;
+  list-style: none;
+  border-left: 1px solid var(--line);
+}
+
 .prose { max-width: 68ch; }
 .prose > :first-child { margin-top: 0; }
-.prose h2 { margin: 1.6em 0 0.4em; }
+.prose h2, .prose h3 { margin: 1.6em 0 0.4em; font-weight: 500; }
 .prose p, .prose li { color: var(--muted); }
 .prose a { color: var(--blue); font-weight: 500; }
+.prose table { width: 100%; border-collapse: collapse; margin: 1.2em 0; font-size: 14px; }
+.prose th, .prose td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.prose th { font-weight: 500; color: var(--ink); }
 .prose pre {
   overflow-x: auto;
   margin: 1.2em 0;

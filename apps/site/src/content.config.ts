@@ -10,6 +10,7 @@ const docs = defineCollection({
     title: z.string(),
     description: z.string(),
     lang: z.string().optional(),
+    order: z.number().optional(),
   }),
 });
 

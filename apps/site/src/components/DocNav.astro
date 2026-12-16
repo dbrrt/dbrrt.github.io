@@ -1,0 +1,39 @@
+---
+interface Node {
+  href: string;
+  label: string;
+  current: boolean;
+  children: Node[];
+}
+
+interface Props {
+  nodes: Node[];
+  nested?: boolean;
+}
+
+const { nodes, nested = false } = Astro.props;
+---
+
+{
+  nested ? (
+    <ul class="doc-sub">
+      {nodes.map((node) => (
+        <li>
+          <a href={node.href} aria-current={node.current ? "page" : undefined}>
+            {node.label}
+          </a>
+          {node.children.length > 0 && <Astro.self nodes={node.children} nested />}
+        </li>
+      ))}
+    </ul>
+  ) : (
+    nodes.map((node) => (
+      <div class="doc-group">
+        <a href={node.href} aria-current={node.current ? "page" : undefined}>
+          {node.label}
+        </a>
+        {node.children.length > 0 && <Astro.self nodes={node.children} nested />}
+      </div>
+    ))
+  )
+}

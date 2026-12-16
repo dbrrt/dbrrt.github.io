@@ -44,24 +44,59 @@ await mkdir(destRoot, { recursive: true });
 const cleanups = [];
 try {
   for (const repo of config.repos) {
-    const sibling = path.resolve(repoRoot, "..", repo.local ?? repo.id, repo.docs);
-    let source = sibling;
-    let label = sibling;
-    if (!(await hasIndex(sibling))) {
-      const fetched = await fromGit(repo);
-      cleanups.push(path.dirname(fetched));
-      if (!(await hasIndex(fetched))) {
-        throw new Error(`${repo.repository} has no ${repo.docs}/index.md`);
-      }
-      source = fetched;
-      label = repo.repository;
-    }
-    const dest = path.join(destRoot, repo.id);
-    await cp(source, dest, { recursive: true });
-    console.log(`${repo.id} ← ${label}`);
+    await publish(repo, path.join(destRoot, repo.id));
   }
 } finally {
   await Promise.all(cleanups.map((dir) => rm(dir, { recursive: true, force: true })));
+}
+
+async function publish(repo, dest) {
+  const docs = repo.docs ?? "docs";
+  const sibling = path.resolve(repoRoot, "..", repo.local ?? repo.id, docs);
+  let source = sibling;
+  let label = sibling;
+  if (!(await hasIndex(sibling))) {
+    const fetched = await fromGit({ ...repo, docs });
+    cleanups.push(path.dirname(fetched));
+    if (!(await hasIndex(fetched))) {
+      throw new Error(`${repo.repository} has no ${docs}/index.md`);
+    }
+    source = fetched;
+    label = repo.repository;
+  }
+  await mkdir(dest, { recursive: true });
+  await cp(source, dest, { recursive: true });
+  const published = path.relative(destRoot, dest) || repo.id;
+  console.log(`${published} ← ${label}`);
+  for (const child of await readChildren(source, label)) {
+    await publish(child, path.join(dest, child.id));
+  }
+}
+
+async function readChildren(dir, label) {
+  let raw;
+  try {
+    raw = await readFile(path.join(dir, "children.json"), "utf8");
+  } catch (error) {
+    if (error && error.code === "ENOENT") return [];
+    throw error;
+  }
+  const data = JSON.parse(raw);
+  const list = Array.isArray(data) ? data : data.children;
+  if (!Array.isArray(list)) {
+    throw new Error(`${label} children.json needs a children array`);
+  }
+  return list.map((child) => {
+    if (!child || !child.id || !child.repository) {
+      throw new Error(`${label} children.json entry needs id and repository`);
+    }
+    return {
+      id: child.id,
+      repository: child.repository,
+      docs: child.docs ?? "docs",
+      local: child.local,
+    };
+  });
 }
 
 async function hasIndex(dir) {
