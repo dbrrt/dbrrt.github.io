@@ -1,0 +1,16 @@
+{
+  "name": "dbrrt-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/instrument-sans": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.2.8",
+    "astro": "^7.4.14"
+  }
+}

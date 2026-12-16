@@ -1,0 +1,57 @@
+---
+import Page from "../layouts/Page.astro";
+
+const root = import.meta.env.BASE_URL;
+const description = "HTTP, a snapshot machine, and URL transfers. Each library has its own page.";
+const projects = [
+  {
+    href: `${root}bolt/`,
+    name: "bolt",
+    about: "HTTP/1.1, HTTP/2, HTTP/3, and gRPC from one handler, in Zig.",
+  },
+  {
+    href: `${root}zpod/`,
+    name: "zpod",
+    about: "A RISC-V machine that runs one command from a snapshot.",
+  },
+  {
+    href: `${root}zurl/`,
+    name: "zurl",
+    about: "Fastest library for transferring data with URLs.",
+  },
+];
+---
+
+<Page
+  title="dbrrt"
+  description={description}
+  path="/"
+  brand="dbrrt"
+  brandHref={root}
+  repo="https://github.com/dbrrt"
+  nav={projects.map((project) => ({ href: project.href, label: project.name }))}
+  blurb="Open source libraries, one page each."
+  start={projects.map((project) => ({ href: project.href, label: project.name }))}
+>
+  <section slot="hero" class="hero">
+    <div class="wrap hero-copy">
+      <h1>Open source I write.</h1>
+      <p class="lede">{description}</p>
+    </div>
+    <div class="wrap">
+      <ul class="projects">
+        {projects.map((project) => (
+          <li>
+            <div class="glass">
+              <a class="glass-pane project" href={project.href}>
+                <span class="eyebrow">Zig</span>
+                <strong>{project.name}</strong>
+                <span class="about">{project.about}</span>
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Page>

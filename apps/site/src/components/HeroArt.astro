@@ -1,0 +1,48 @@
+<svg viewBox="0 0 480 460" fill="none" aria-hidden="true">
+  <defs>
+    <filter id="neonPod" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.5"></feGaussianBlur>
+    </filter>
+  </defs>
+  <g stroke="#242424" stroke-width="1">
+    <line x1="20" y1="130" x2="180" y2="50"></line>
+    <line x1="300" y1="50" x2="460" y2="130"></line>
+    <line x1="10" y1="390" x2="150" y2="320"></line>
+    <line x1="330" y1="320" x2="470" y2="390"></line>
+  </g>
+  <line x1="0" y1="368" x2="70" y2="330" stroke="#333333" stroke-dasharray="4 4" class="vp-dash"></line>
+  <line x1="480" y1="368" x2="410" y2="330" stroke="#333333" stroke-dasharray="4 4" class="vp-dash"></line>
+  <g class="vp-pulse">
+    <polygon points="240,245 410,330 240,415 70,330" stroke="#a8a8a8"></polygon>
+  </g>
+  <polygon points="240,245 410,330 240,415 70,330" stroke="#333333" fill="#101010"></polygon>
+  <polygon points="70,330 240,415 240,431 70,346" stroke="#333333" fill="#0d0d0d"></polygon>
+  <polygon points="410,330 240,415 240,431 410,346" stroke="#333333" fill="#0b0b0b"></polygon>
+  <polyline points="70,338 240,423 410,338" stroke="#2f2f2f" stroke-width="2"></polyline>
+  <g class="vp-neon-boot">
+    <polyline points="70,338 240,423 410,338" stroke="#ffffff" stroke-width="5" opacity=".55" filter="url(#neonPod)"></polyline>
+    <polyline points="70,338 240,423 410,338" stroke="#ffffff" stroke-width="1.75"></polyline>
+  </g>
+  <polygon points="240,110 350,165 240,220 130,165" stroke="#737373" fill="#1a1a1a"></polygon>
+  <polygon points="130,165 240,220 240,330 130,275" stroke="#5a5a5a" fill="#0c0c0c"></polygon>
+  <polygon points="240,220 350,165 350,275 240,330" stroke="#454545" fill="#141414"></polygon>
+  <polygon points="240,138 295,165.5 240,193 185,165.5" stroke="#333333" stroke-dasharray="4 4" class="vp-dash"></polygon>
+  <circle cx="240" cy="165" r="3" fill="#ffffff" class="vp-glow"></circle>
+  <g transform="translate(130,165)">
+    <g transform="matrix(0.894,0.447,0,1,0,0)" font-family="JetBrains Mono, monospace" font-size="9">
+      <text x="10" y="22" fill="#c8c8c8" class="vp-boot-1">$ zpod run</text>
+      <text x="10" y="40" fill="#737373" class="vp-boot-2">--snapshot alpine.snap</text>
+      <text x="10" y="58" fill="#737373" class="vp-boot-3">restore snapshot</text>
+      <text x="10" y="76" fill="#a8a8a8" class="vp-boot-4">echo zpod</text>
+      <g class="vp-boot-5">
+        <text x="10" y="98" fill="#c8c8c8">#</text>
+        <rect x="22" y="90" width="6" height="10" fill="#ffffff" class="vp-blink"></rect>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(240,220)">
+    <g transform="matrix(0.894,-0.447,0,1,0,0)" font-family="JetBrains Mono, monospace" font-size="9">
+      <text x="12" y="26" fill="#454545">zpod</text>
+    </g>
+  </g>
+</svg>

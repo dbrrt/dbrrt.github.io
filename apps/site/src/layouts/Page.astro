@@ -1,0 +1,91 @@
+---
+import "@fontsource/instrument-sans/400.css";
+import "@fontsource/instrument-sans/500.css";
+import "@fontsource/instrument-sans/600.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/600.css";
+import "../styles/site.css";
+import Mark from "../components/Mark.astro";
+
+interface Link {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  brand: string;
+  brandHref: string;
+  repo: string;
+  nav: Link[];
+  blurb: string;
+  start: Link[];
+}
+
+const { title, description, path, brand, brandHref, repo, nav, blurb, start } = Astro.props;
+const canonical = new URL(path, Astro.site);
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f5390" />
+    <meta name="color-scheme" content="light" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta name="robots" content="index, follow" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <main id="main">
+      <div class="sky">
+        <header class="header">
+          <div class="wrap bar">
+            <a class="brand" href={brandHref} aria-label={`${brand} home`}>
+              <Mark />
+              {brand}
+            </a>
+            <nav class="nav">
+              {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+              <a class="nav-cta" href={repo}>GitHub</a>
+            </nav>
+          </div>
+        </header>
+        <slot name="hero" />
+      </div>
+      <slot />
+    </main>
+    <footer class="footer">
+      <div class="wrap footer-top">
+        <div>
+          <div class="brand"><Mark /> {brand}</div>
+          <p class="blurb">{blurb}</p>
+        </div>
+        <div class="cols">
+          <div>
+            <span>Start</span>
+            {start.map((item) => <a href={item.href}>{item.label}</a>)}
+          </div>
+          <div>
+            <span>Project</span>
+            <a href={repo}>GitHub</a>
+            <a href={`${repo}/issues`}>Issues</a>
+          </div>
+        </div>
+      </div>
+      <div class="wrap legal"><span>© 2026 dbrrt</span></div>
+    </footer>
+    <script>
+      import "../scripts/home.ts";
+    </script>
+  </body>
+</html>

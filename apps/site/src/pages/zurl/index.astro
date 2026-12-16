@@ -1,0 +1,207 @@
+---
+import Page from "../../layouts/Page.astro";
+
+const root = import.meta.env.BASE_URL;
+const description = "One http or https URL. zURL writes the response body.";
+const repo = "https://github.com/dbrrt/zurl";
+---
+
+<Page
+  title="zurl — Transfer data with URLs"
+  description={description}
+  path="zurl/"
+  brand="zurl"
+  brandHref={`${root}zurl/`}
+  repo={repo}
+  nav={[
+    { href: root, label: "Index" },
+    { href: "#install", label: "Install" },
+    { href: "#benchmarks", label: "Benchmarks" },
+  ]}
+  blurb="Fastest library for transferring data with URLs."
+  start={[
+    { href: "#install", label: "Install" },
+    { href: "#benchmarks", label: "Benchmarks" },
+    { href: root, label: "All projects" },
+  ]}
+>
+  <section slot="hero" class="hero">
+    <div class="wrap hero-copy">
+      <h1>Fastest library for<br />transferring data with URLs.</h1>
+      <p class="lede">{description}</p>
+      <div class="actions">
+        <a class="btn solid" href="#install">Install</a>
+        <a class="btn" href={repo}>View on GitHub</a>
+      </div>
+      <div class="pills">
+        <span>A redirect is not followed</span>
+        <span>A bad certificate writes nothing</span>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="glass">
+        <div class="glass-pane stage plain">
+          <div class="sdk">
+            <div class="rail" role="group" aria-label="what zurl writes">
+              <button class="choice" type="button" data-example="get" aria-pressed="true">
+                <strong>One URL</strong>
+                <span>The response body is the output</span>
+              </button>
+              <button class="choice" type="button" data-example="grpc" aria-pressed="false">
+                <strong>gRPC</strong>
+                <span>A /Service/Method URL writes the reply</span>
+              </button>
+              <button class="choice" type="button" data-example="cert" aria-pressed="false">
+                <strong>Rejected certificate</strong>
+                <span>The command writes nothing</span>
+              </button>
+              <div class="hatch"></div>
+            </div>
+            <div class="term">
+              <div class="pane-bar" data-panel="get"><code><span class="prompt">$ </span>zurl http://127.0.0.1:8080/a/b?x=1</code></div>
+              <div class="pane-bar" data-panel="grpc" hidden><code><span class="prompt">$ </span>zurl --grpc http://127.0.0.1:8080/Service/Method</code></div>
+              <div class="pane-bar" data-panel="cert" hidden><code><span class="prompt">$ </span>a rejected certificate writes nothing</code></div>
+              <pre class="sample" data-panel="get"><span class="c-cmd">zurl</span> <span class="c-str">http://127.0.0.1:8080/a/b?x=1</span>
+<span class="c-comment"># writes the response body</span></pre>
+              <pre class="sample" data-panel="grpc" hidden><span class="c-cmd">zurl</span> <span class="c-flag">--grpc</span> <span class="c-str">http://127.0.0.1:8080/Service/Method</span>
+<span class="c-comment"># writes the reply message</span></pre>
+              <pre class="sample" data-panel="cert" hidden><span class="c-comment"># a rejected certificate writes nothing</span></pre>
+            </div>
+          </div>
+          <p class="caption">A finished transfer exits 0. A redirect is not followed. A chunked body is written as the decoded bytes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Why zurl</p>
+      <h2>One URL. The body. Then it exits.</h2>
+      <p class="sub">Pass a URL. zURL writes what the server sent, or nothing when the certificate is rejected.</p>
+      <ul class="facts">
+        <li>
+          <strong>One URL</strong>
+          <span>One http or https URL. zURL writes the response body.</span>
+        </li>
+        <li>
+          <strong>Exit 0</strong>
+          <span>A finished transfer exits 0. A redirect is not followed.</span>
+        </li>
+        <li>
+          <strong>Certificates</strong>
+          <span>A rejected certificate writes nothing.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="benchmarks">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Benchmarks</p>
+        <h2>One request, then exit.</h2>
+        <p class="sub">A cell is the p50 against curl 8.7.1, not a ranking.</p>
+      </div>
+      <div class="glass">
+        <div class="glass-pane">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Workload</th>
+                  <th class="ours" scope="col">zURL 0.0.0</th>
+                  <th scope="col">curl 8.7.1</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">--version</th>
+                  <td class="ours">1.93 ms</td>
+                  <td>5.49 ms</td>
+                </tr>
+                <tr>
+                  <th scope="row">GET, 13 bytes</th>
+                  <td class="ours">2.19 ms</td>
+                  <td>5.96 ms</td>
+                </tr>
+                <tr>
+                  <th scope="row">GET, 8 MiB</th>
+                  <td class="ours">4.18 ms</td>
+                  <td>7.87 ms</td>
+                </tr>
+                <tr>
+                  <th scope="row">HTTPS, exit 60</th>
+                  <td class="ours">4.04 ms</td>
+                  <td>10.01 ms</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>URL in, body out.</h2>
+        <p class="sub">One transfer. No redirect. Nothing written when the certificate fails.</p>
+        <div class="steps">
+          <button class="step" type="button" data-step="0" aria-pressed="true">
+            <span class="idx">01</span>
+            <span>
+              <strong>Pass one URL</strong>
+              <p>http or https. The path and the query go with it.</p>
+            </span>
+          </button>
+          <button class="step" type="button" data-step="1" aria-pressed="false">
+            <span class="idx">02</span>
+            <span>
+              <strong>Write the body</strong>
+              <p>A chunked body is written as the decoded bytes.</p>
+            </span>
+          </button>
+          <button class="step" type="button" data-step="2" aria-pressed="false">
+            <span class="idx">03</span>
+            <span>
+              <strong>Exit</strong>
+              <p>A finished transfer exits 0. A rejected certificate writes nothing.</p>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div class="glass">
+        <div class="glass-pane diagram diagram-code" data-diagram data-step="0">
+          <pre><span data-line="0">zurl http://127.0.0.1:8080/a/b?x=1</span><span data-line="1"># writes the decoded body</span><span data-line="2"># exit 0, or write nothing</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Install</p>
+        <h2>Build it from the repo.</h2>
+        <p class="sub">Zig 0.16.0. The binary is zig-out/bin/zurl.</p>
+      </div>
+      <div class="glass">
+        <div class="glass-pane terminal"><span class="prompt">$</span> git clone https://github.com/dbrrt/zurl.git && zig build -Doptimize=ReleaseSafe</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="wrap close">
+      <h2>Pass a URL.</h2>
+      <p class="sub">zURL writes the body, then exits.</p>
+      <div class="actions">
+        <a class="btn solid" href="#install">Install</a>
+        <a class="btn" href={repo}>View on GitHub</a>
+      </div>
+    </div>
+  </section>
+</Page>

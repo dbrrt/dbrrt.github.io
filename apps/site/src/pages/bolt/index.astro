@@ -1,0 +1,412 @@
+---
+import Page from "../../layouts/Page.astro";
+
+const root = import.meta.env.BASE_URL;
+const description = "QUIC and TLS 1.3 included. No OpenSSL, no dependencies.";
+const repo = "https://github.com/dbrrt/bolt";
+---
+
+<Page
+  title="bolt — HTTP, QUIC, and gRPC from one handler"
+  description={description}
+  path="bolt/"
+  brand="bolt"
+  brandHref={`${root}bolt/`}
+  repo={repo}
+  nav={[
+    { href: root, label: "Index" },
+    { href: "#install", label: "Install" },
+    { href: "#benchmarks", label: "Benchmarks" },
+  ]}
+  blurb="HTTP/1.1, HTTP/2, HTTP/3, and gRPC from one handler, in Zig."
+  start={[
+    { href: "#install", label: "Install" },
+    { href: "#benchmarks", label: "Benchmarks" },
+    { href: root, label: "All projects" },
+  ]}
+>
+  <section slot="hero" class="hero">
+    <div class="wrap hero-copy">
+      <h1>HTTP/1.1, HTTP/2, HTTP/3,<br />and gRPC from one handler.</h1>
+      <p class="lede">{description}</p>
+      <div class="actions">
+        <a class="btn solid" href="#install">Install</a>
+        <a class="btn" href={repo}>View on GitHub</a>
+      </div>
+      <div class="pills">
+        <span>No OpenSSL</span>
+        <span>1.5 M requests per second</span>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="glass">
+        <div class="glass-pane stage plain">
+          <div class="sdk">
+            <div class="rail" role="group" aria-label="what the server answers">
+              <button class="choice" type="button" data-example="handler" aria-pressed="true">
+                <strong>Write the handler</strong>
+                <span>The function sets the body</span>
+              </button>
+              <button class="choice" type="button" data-example="http" aria-pressed="false">
+                <strong>HTTP/1.1 and HTTP/2</strong>
+                <span>The same server, no extra flag</span>
+              </button>
+              <button class="choice" type="button" data-example="http3" aria-pressed="false">
+                <strong>HTTP/3</strong>
+                <span>A certificate and a key</span>
+              </button>
+              <button class="choice" type="button" data-example="grpc" aria-pressed="false">
+                <strong>gRPC</strong>
+                <span>One flag on the server</span>
+              </button>
+              <div class="hatch"></div>
+            </div>
+            <div class="term">
+              <div class="pane-bar" data-panel="handler"><code>handler.zig</code></div>
+              <div class="pane-bar" data-panel="http" hidden><code>HTTP/1.1 and HTTP/2</code></div>
+              <div class="pane-bar" data-panel="http3" hidden><code>.http3_cert_pem</code></div>
+              <div class="pane-bar" data-panel="grpc" hidden><code>.grpc = true</code></div>
+              <pre class="sample" data-panel="handler"><span class="c-cmd">fn</span> handler(_: *<span class="c-cmd">const</span> bolt.Request, resp: *bolt.Response) <span class="c-cmd">void</span> {"{"}
+    resp.body = <span class="c-str">"Hello, World!"</span>;
+{"}"}</pre>
+              <pre class="sample" data-panel="http" hidden><span class="c-cmd">var</span> server = bolt.Server.init(
+    <span class="c-str">"127.0.0.1"</span>,
+    8080,
+    &handler,
+    .{"{}"},
+);
+<span class="c-cmd">try</span> server.run();</pre>
+              <pre class="sample" data-panel="http3" hidden><span class="c-comment">// a certificate adds HTTP/3 on the same port</span>
+.<span class="c-flag">http3_cert_pem</span> = cert,
+.<span class="c-flag">http3_key_pem</span> = key,</pre>
+              <pre class="sample" data-panel="grpc" hidden>.<span class="c-flag">grpc</span> = <span class="c-cmd">true</span>
+<span class="c-comment">// the handler reads one message</span></pre>
+            </div>
+          </div>
+          <p class="caption">That server answers HTTP/1.1 and HTTP/2. A certificate adds HTTP/3. .grpc = true adds gRPC.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip">
+    <div class="wrap strip-row">
+      <span class="strip-label">One handler</span>
+      <span class="strip-item">HTTP/1.1</span>
+      <span class="strip-item">HTTP/2</span>
+      <span class="strip-item">HTTP/3</span>
+      <span class="strip-item">gRPC</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Why bolt</p>
+      <h2>One handler. Four protocols.</h2>
+      <p class="sub">HTTP/1.1 and HTTP/2 share the TCP port. HTTP/3 takes the same port over UDP.</p>
+      <ul class="facts">
+        <li>
+          <strong>One handler</strong>
+          <span>gRPC rides on HTTP/2 and HTTP/3. The function you write is the whole server.</span>
+        </li>
+        <li>
+          <strong>QUIC and TLS 1.3</strong>
+          <span>HTTP/3 and TLS on TCP run on std.crypto. No OpenSSL, nothing to link but libc.</span>
+        </li>
+        <li>
+          <strong>Strict</strong>
+          <span>Smuggled and ambiguous requests are rejected before your handler runs.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="benchmarks">
+    <div class="wrap">
+      <p class="eyebrow">Benchmarks</p>
+      <h2>Requests per second, on loopback.</h2>
+      <p class="sub">A 200 Hello, World!. 64 connections, 1 s warm-up, 3 s measured. One run on one Mac is a sample, not a ranking. The load generator is bolt-bench, from this repository.</p>
+      <div class="bench-stack">
+        <div>
+          <h3>HTTP/1.1</h3>
+          <p class="bench-note"><code>keep</code> is one request at a time. <code>pipe</code> is eight pipelined. <code>plain</code> is text and <code>doc</code> is JSON. httpx.zig closes a connection that already holds another request, so both pipeline columns are 0.</p>
+          <div class="glass">
+            <div class="glass-pane">
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Target</th>
+                      <th>plain keep</th>
+                      <th>doc keep</th>
+                      <th>plain pipe</th>
+                      <th>doc pipe</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th class="ours" scope="row">bolt</th>
+                      <td class="ours">187,800</td>
+                      <td class="ours">181,281</td>
+                      <td class="ours">1,476,787</td>
+                      <td class="ours">1,484,424</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">axum 0.8.9</th>
+                      <td>163,163</td>
+                      <td>165,560</td>
+                      <td>760,237</td>
+                      <td>764,259</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">actix-web 4.22.0</th>
+                      <td>154,242</td>
+                      <td>148,814</td>
+                      <td>1,197,432</td>
+                      <td>1,207,640</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">httpx.zig 0.2.5</th>
+                      <td>149,367</td>
+                      <td>122,060</td>
+                      <td>0</td>
+                      <td>0</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">fasthttp 1.82.0</th>
+                      <td>142,072</td>
+                      <td>146,843</td>
+                      <td>1,172,120</td>
+                      <td>1,147,869</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">mochiweb 3.6.1</th>
+                      <td>129,218</td>
+                      <td>135,296</td>
+                      <td>284,192</td>
+                      <td>289,349</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">fastify 5.12.8</th>
+                      <td>99,379</td>
+                      <td>93,805</td>
+                      <td>151,333</td>
+                      <td>138,013</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>HTTP/2</h3>
+          <p class="bench-note">Cleartext HTTP/2. <code>8 streams</code> is eight concurrent streams on each connection.</p>
+          <div class="glass">
+            <div class="glass-pane">
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Target</th>
+                      <th>keep</th>
+                      <th>8 streams</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th class="ours" scope="row">bolt</th>
+                      <td class="ours">177,586</td>
+                      <td class="ours">1,408,565</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">actix-web 4.22.0</th>
+                      <td>158,215</td>
+                      <td>1,303,275</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">axum 0.8.9</th>
+                      <td>149,052</td>
+                      <td>703,472</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">x/net/http2 0.64.0</th>
+                      <td>102,431</td>
+                      <td>186,461</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">fastify 5.12.8</th>
+                      <td>53,632</td>
+                      <td>102,571</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>HTTP/3</h3>
+          <p class="bench-note">Each request is a new QUIC connection and one GET. Each stack runs its own client, so the handshakes are not interchangeable. quic-go recorded 1 error.</p>
+          <div class="glass">
+            <div class="glass-pane">
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Target</th>
+                      <th>handshake</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th class="ours" scope="row">bolt</th>
+                      <td class="ours">3,080</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">quic-go 0.59.1</th>
+                      <td>1,032</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">quinn 0.11.12</th>
+                      <td>683</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">aioquic 1.9.3</th>
+                      <td>318</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>gRPC</h3>
+          <p class="bench-note">Cleartext unary calls that return <code>grpc-status: 0</code>. <code>8 calls</code> is eight concurrent calls on each connection.</p>
+          <div class="glass">
+            <div class="glass-pane">
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Target</th>
+                      <th>keep</th>
+                      <th>8 calls</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th class="ours" scope="row">bolt</th>
+                      <td class="ours">182,223</td>
+                      <td class="ours">1,480,733</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">tonic 0.14.9</th>
+                      <td>160,698</td>
+                      <td>369,213</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">grpc-go 1.85.0</th>
+                      <td>139,181</td>
+                      <td>432,483</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">grpc-java 1.81.0</th>
+                      <td>90,835</td>
+                      <td>92,232</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">kotlinx-rpc 0.11.0-grpc-190</th>
+                      <td>53,282</td>
+                      <td>52,144</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">@grpc/grpc-js 1.14.7</th>
+                      <td>40,616</td>
+                      <td>76,288</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">grpcio 1.86.0</th>
+                      <td>12,552</td>
+                      <td>13,595</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>Handler in, response out.</h2>
+        <p class="sub">Write the function. bolt serves the client.</p>
+        <div class="steps">
+          <button class="step" type="button" data-step="0" aria-pressed="true">
+            <span class="idx">01</span>
+            <span>
+              <strong>Write the handler</strong>
+              <p>The function sets the response body.</p>
+            </span>
+          </button>
+          <button class="step" type="button" data-step="1" aria-pressed="false">
+            <span class="idx">02</span>
+            <span>
+              <strong>Start the server</strong>
+              <p>HTTP/1.1 and HTTP/2 answer on that port.</p>
+            </span>
+          </button>
+          <button class="step" type="button" data-step="2" aria-pressed="false">
+            <span class="idx">03</span>
+            <span>
+              <strong>Pass a certificate</strong>
+              <p>HTTP/3 answers on the same port.</p>
+            </span>
+          </button>
+          <button class="step" type="button" data-step="3" aria-pressed="false">
+            <span class="idx">04</span>
+            <span>
+              <strong>Turn on gRPC</strong>
+              <p>The handler reads one message.</p>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div class="glass">
+        <div class="glass-pane diagram diagram-code" data-diagram data-step="0">
+          <pre><span data-line="0">resp.body = "Hello, World!";</span><span data-line="1">var server = bolt.Server.init("127.0.0.1", 8080, &handler, .{"{}"});</span><span data-line="2">.http3_cert_pem = cert,</span><span data-line="3">.grpc = true,</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Install</p>
+        <h2>Fetch it from the repo.</h2>
+        <p class="sub">Zig 0.16.0.</p>
+      </div>
+      <div class="glass">
+        <div class="glass-pane terminal"><span class="prompt">$</span> zig fetch --save git+https://github.com/dbrrt/bolt.git</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="wrap close">
+      <h2>One handler.</h2>
+      <p class="sub">Point it at an address, and bolt answers the protocols you turned on.</p>
+      <div class="actions">
+        <a class="btn solid" href="#install">Install</a>
+        <a class="btn" href={repo}>View on GitHub</a>
+      </div>
+    </div>
+  </section>
+</Page>
