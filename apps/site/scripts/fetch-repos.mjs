@@ -44,6 +44,7 @@ await mkdir(destRoot, { recursive: true });
 const cleanups = [];
 try {
   for (const repo of config.repos) {
+    if (!repo.docs) continue;
     await publish(repo, path.join(destRoot, repo.id));
   }
 } finally {

@@ -12,4 +12,4 @@ A repository can mount other repositories under itself. `docs/children.json` is 
 }
 ```
 
-The Astro build in `apps/site` fetches those directories and publishes one site. A project page is `https://dbrrt.github.io/<id>/`. The list currently holds bolt.
+The Astro build in `apps/site` fetches those directories and publishes one site. A project page is `https://dbrrt.github.io/<id>/`. The list holds bolt, zorm, and graphql-zig-server. A repository with no `docs` directory is linked from the home page and keeps its own site.

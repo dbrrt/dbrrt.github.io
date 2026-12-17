@@ -8,13 +8,14 @@ const description = "I work on platforms, DevOps, the web, and security.";
 const docs = await getCollection("docs");
 const projects = repos.flatMap((repo) => {
   const page = docs.find((entry) => entry.id === repo.id || entry.id === `${repo.id}/index`);
-  if (!page) return [];
+  const about = page?.data.description ?? repo.description;
+  if (!about) return [];
   return [
     {
       name: repo.id,
-      lang: page.data.lang,
+      lang: page?.data.lang ?? repo.lang,
       href: `${root}${repo.id}/`,
-      about: page.data.description,
+      about,
     },
   ];
 });
@@ -48,12 +49,22 @@ const nav = [
   start={nav}
 >
   <section slot="hero" class="hero">
-    <div class="wrap hero-copy">
-      <h1>I'm David.</h1>
-      <p class="lede">{description}</p>
-      <div class="actions">
-        <a class="btn solid" href="#projects">Projects</a>
-        <a class="btn" href="https://github.com/dbrrt">GitHub</a>
+    <div class="wrap hero-layout">
+      <div class="hero-copy">
+        <h1>I'm David.</h1>
+        <p class="lede">{description}</p>
+        <div class="actions">
+          <a class="btn solid" href="#projects">Projects</a>
+          <a class="btn" href="https://github.com/dbrrt">GitHub</a>
+        </div>
+      </div>
+      <div class="glass hero-portrait">
+        <img
+          src={`${root}portrait.jpg`}
+          alt="David Barrat"
+          width="720"
+          height="960"
+        />
       </div>
     </div>
   </section>
@@ -61,8 +72,6 @@ const nav = [
   <section class="section" id="projects">
     <div class="wrap">
       <p class="eyebrow">Projects</p>
-      <h2>Open source I write.</h2>
-      <p class="sub">Each repository keeps its documentation. This build fetches it and publishes it here.</p>
       <ul class="projects">
         {projects.map((project) => (
           <li>

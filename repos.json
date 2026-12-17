@@ -1,5 +1,17 @@
 {
   "repos": [
-    { "id": "bolt", "repository": "dbrrt/bolt", "docs": "docs" }
+    { "id": "bolt", "repository": "dbrrt/bolt", "docs": "docs" },
+    {
+      "id": "zorm",
+      "repository": "dbrrt/zorm",
+      "lang": "Zig",
+      "description": "Centralized, type-safe schema. Run any DB dialect."
+    },
+    {
+      "id": "graphql-zig-server",
+      "repository": "dbrrt/graphql-zig-server",
+      "lang": "Zig",
+      "description": "A GraphQL server on bolt for Zig."
+    }
   ]
 }
