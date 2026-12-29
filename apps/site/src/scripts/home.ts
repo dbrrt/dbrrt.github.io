@@ -1,7 +1,7 @@
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(pointer: fine)").matches;
 
-// Sticky header subtle state
+// Sticky header subtle state (doc pages)
 const header = document.querySelector<HTMLElement>("[data-header]");
 if (header) {
   const syncHeader = () => {
@@ -11,7 +11,7 @@ if (header) {
   window.addEventListener("scroll", syncHeader, { passive: true });
 }
 
-// Cursor-reactive bento spotlight (updates card-local coordinates for luminous borders & sheen)
+// Cursor-reactive bento spotlight & ambient viewport glow
 if (finePointer && !reducedMotion) {
   const groups = document.querySelectorAll<HTMLElement>("[data-spotlight-group]");
 
@@ -25,6 +25,8 @@ if (finePointer && !reducedMotion) {
 
     const update = () => {
       rafId = 0;
+      document.documentElement.style.setProperty("--gx", `${lastX}px`);
+      document.documentElement.style.setProperty("--gy", `${lastY}px`);
       for (const card of cards) {
         const rect = card.getBoundingClientRect();
         card.style.setProperty("--mx", `${lastX - rect.left}px`);
@@ -49,7 +51,7 @@ if (finePointer && !reducedMotion) {
   }
 }
 
-// Staggered scroll-reveal choreography
+// Staggered entrance choreography
 const reveals = document.querySelectorAll<HTMLElement>("[data-reveal]");
 if (reveals.length > 0) {
   if (reducedMotion || !("IntersectionObserver" in window)) {
@@ -65,25 +67,38 @@ if (reveals.length > 0) {
           }
         }
       },
-      { rootMargin: "0px 0px -48px 0px", threshold: 0.06 },
+      { rootMargin: "0px 0px -24px 0px", threshold: 0.02 },
     );
     for (const el of reveals) observer.observe(el);
   }
 }
 
-// Project hub filter pills
+// Project lens filter (spotlights matching tiles & directory rows without breaking the fullscreen bento grid)
 const filterButtons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
 const projectCards = document.querySelectorAll<HTMLElement>("[data-project-card]");
+const projectRows = document.querySelectorAll<HTMLElement>("[data-project-row]");
+
+const matchesFilter = (el: HTMLElement, filter: string) => {
+  if (filter === "all") return true;
+  if (filter === "docs" || filter === "site") return el.dataset.kind === filter;
+  return el.dataset.lang === filter;
+};
 
 for (const button of filterButtons) {
   button.addEventListener("click", () => {
     const filter = button.dataset.filter ?? "all";
+    const isFiltering = filter !== "all";
     for (const btn of filterButtons) {
       btn.setAttribute("aria-pressed", btn === button ? "true" : "false");
     }
     for (const card of projectCards) {
-      const kind = card.dataset.kind ?? "";
-      card.hidden = filter !== "all" && kind !== filter;
+      const matches = matchesFilter(card, filter);
+      card.classList.toggle("is-dimmed", !matches);
+      card.classList.toggle("is-matched", isFiltering && matches);
+    }
+    for (const row of projectRows) {
+      const matches = matchesFilter(row, filter);
+      row.classList.toggle("is-dimmed", !matches);
     }
   });
 }
@@ -114,12 +129,58 @@ for (const button of copyButtons) {
   });
 }
 
-// Quick jump from bento contact tile focuses the composer
-const focusTrigger = document.querySelector<HTMLAnchorElement>("[data-focus-composer]");
+// Immersive contact composer modal
+const composerDialog = document.querySelector<HTMLDialogElement>("[data-composer-dialog]");
+const openComposerButtons = document.querySelectorAll<HTMLButtonElement>("[data-open-composer]");
+const closeComposerButtons = document.querySelectorAll<HTMLButtonElement>("[data-close-composer]");
 const composerInput = document.querySelector<HTMLInputElement>("[data-composer-input]");
-if (focusTrigger && composerInput) {
-  focusTrigger.addEventListener("click", () => {
-    window.setTimeout(() => composerInput.focus({ preventScroll: true }), 420);
+
+const openComposer = () => {
+  if (!composerDialog || composerDialog.open) return;
+  composerDialog.showModal();
+  window.requestAnimationFrame(() => {
+    composerInput?.focus();
+  });
+};
+
+const closeComposer = () => {
+  if (!composerDialog || !composerDialog.open) return;
+  composerDialog.close();
+};
+
+for (const btn of openComposerButtons) {
+  btn.addEventListener("click", openComposer);
+}
+
+for (const btn of closeComposerButtons) {
+  btn.addEventListener("click", closeComposer);
+}
+
+if (composerDialog) {
+  // Click outside modal shell closes it
+  composerDialog.addEventListener("click", (event) => {
+    if (event.target === composerDialog) {
+      closeComposer();
+    }
+  });
+
+  // Keyboard shortcut: press 'C' anywhere (outside inputs) to open composer
+  window.addEventListener("keydown", (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    const target = event.target as HTMLElement | null;
+    if (
+      target &&
+      (target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA" ||
+        target.tagName === "SELECT" ||
+        target.isContentEditable)
+    ) {
+      return;
+    }
+    if (event.key.toLowerCase() === "c" && !composerDialog.open) {
+      event.preventDefault();
+      openComposer();
+    }
   });
 }
 

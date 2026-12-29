@@ -11,7 +11,7 @@ const { id } = Astro.props;
     <svg class="project-art art-bolt" viewBox="0 0 680 320" fill="none" aria-hidden="true">
       <defs>
         <radialGradient id="bolt-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.32" />
+          <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.34" />
           <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.08" />
           <stop offset="100%" stop-color="#06070a" stop-opacity="0" />
         </radialGradient>
@@ -38,7 +38,6 @@ const { id } = Astro.props;
 
       <circle cx="408" cy="160" r="145" fill="url(#bolt-glow)" />
 
-      <!-- Protocol lanes converging into unified handler -->
       <g stroke="url(#bolt-line)" stroke-width="1.5" fill="none">
         <path d="M138 66 C235 66, 250 144, 344 152" />
         <path d="M138 128 C235 128, 255 154, 344 158" />
@@ -46,7 +45,6 @@ const { id } = Astro.props;
         <path d="M138 254 C235 254, 250 176, 344 168" />
       </g>
 
-      <!-- Animated signal flow dashes -->
       <g stroke="#93c5fd" stroke-width="1.6" stroke-dasharray="6 14" stroke-linecap="round" class="art-flow">
         <path d="M138 66 C235 66, 250 144, 344 152" />
         <path d="M138 128 C235 128, 255 154, 344 158" />
@@ -54,11 +52,9 @@ const { id } = Astro.props;
         <path d="M138 254 C235 254, 250 176, 344 168" />
       </g>
 
-      <!-- Output pipeline -->
       <path d="M472 160 L628 160" stroke="url(#bolt-out)" stroke-width="1.75" />
       <path d="M472 160 L628 160" stroke="#bae6fd" stroke-width="1.75" stroke-dasharray="5 12" stroke-linecap="round" class="art-flow" />
 
-      <!-- Left protocol pills -->
       <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">
         <rect x="40" y="48" width="98" height="36" rx="10" fill="#0d111a" stroke="#ffffff" stroke-opacity="0.14" />
         <circle cx="56" cy="66" r="3" fill="#60a5fa" />
@@ -77,7 +73,6 @@ const { id } = Astro.props;
         <text x="68" y="258" fill="#d8e1f0">gRPC</text>
       </g>
 
-      <!-- Central unified handler core -->
       <g>
         <rect x="336" y="108" width="144" height="104" rx="20" fill="#0c111d" stroke="#7dd3fc" stroke-opacity="0.4" stroke-width="1.25" />
         <rect x="344" y="116" width="128" height="88" rx="14" fill="#111827" fill-opacity="0.7" stroke="#ffffff" stroke-opacity="0.08" />
@@ -87,11 +82,176 @@ const { id } = Astro.props;
         <text x="408" y="194" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#7c8aa5">req · resp</text>
       </g>
 
-      <!-- Right response node -->
       <g>
         <rect x="546" y="132" width="98" height="56" rx="14" fill="#0d111a" stroke="#ffffff" stroke-opacity="0.12" />
         <text x="595" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#34d399">200 OK</text>
         <text x="595" y="173" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6e7a94">ZIG CORE</text>
+      </g>
+    </svg>
+  ) : id === "zlama" ? (
+    <svg class="project-art art-zlama" viewBox="0 0 520 260" fill="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="zlama-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.28" />
+          <stop offset="60%" stop-color="#fbbf24" stop-opacity="0.06" />
+          <stop offset="100%" stop-color="#06070a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <g opacity="0.18" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1">
+        <line x1="0" y1="65" x2="520" y2="65" />
+        <line x1="0" y1="130" x2="520" y2="130" />
+        <line x1="0" y1="195" x2="520" y2="195" />
+        <line x1="130" y1="0" x2="130" y2="260" />
+        <line x1="260" y1="0" x2="260" y2="260" />
+        <line x1="390" y1="0" x2="390" y2="260" />
+      </g>
+
+      <circle cx="256" cy="130" r="120" fill="url(#zlama-glow)" />
+
+      <!-- Attention connections -->
+      <g stroke="#fbbf24" stroke-opacity="0.25" stroke-width="1.2">
+        <line x1="104" y1="78" x2="218" y2="96" />
+        <line x1="104" y1="130" x2="218" y2="96" />
+        <line x1="104" y1="130" x2="218" y2="164" />
+        <line x1="104" y1="182" x2="218" y2="164" />
+        <line x1="104" y1="78" x2="218" y2="164" />
+        <line x1="104" y1="182" x2="218" y2="96" />
+        <line x1="298" y1="96" x2="392" y2="130" />
+        <line x1="298" y1="164" x2="392" y2="130" />
+      </g>
+
+      <g stroke="#fcd34d" stroke-width="1.5" stroke-dasharray="5 11" stroke-linecap="round" class="art-flow">
+        <path d="M104 130 L218 96 L298 96 L392 130" />
+        <path d="M104 130 L218 164 L298 164 L392 130" />
+      </g>
+
+      <!-- Input token nodes -->
+      <g font-family="JetBrains Mono, monospace" font-size="10">
+        <rect x="44" y="62" width="62" height="30" rx="9" fill="#0d111a" stroke="#ffffff" stroke-opacity="0.14" />
+        <text x="75" y="81" text-anchor="middle" fill="#cbd5e1">embed</text>
+        <rect x="44" y="115" width="62" height="30" rx="9" fill="#0d111a" stroke="#fbbf24" stroke-opacity="0.35" />
+        <text x="75" y="134" text-anchor="middle" fill="#fde68a">kv[]</text>
+        <rect x="44" y="168" width="62" height="30" rx="9" fill="#0d111a" stroke="#ffffff" stroke-opacity="0.14" />
+        <text x="75" y="187" text-anchor="middle" fill="#cbd5e1">rope</text>
+      </g>
+
+      <!-- Transformer core -->
+      <rect x="210" y="66" width="94" height="128" rx="16" fill="#0e121b" stroke="#fbbf24" stroke-opacity="0.4" stroke-width="1.25" />
+      <text x="257" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#fde68a">MATMUL</text>
+      <text x="257" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#f8fafc">SIMD</text>
+      <line x1="226" y1="138" x2="288" y2="138" stroke="#ffffff" stroke-opacity="0.1" />
+      <text x="257" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94a3b8">Q4 · Q8</text>
+      <text x="257" y="177" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#f59e0b">GGUF</text>
+
+      <!-- Token output stream -->
+      <rect x="382" y="104" width="98" height="52" rx="13" fill="#0d111a" stroke="#fbbf24" stroke-opacity="0.32" />
+      <text x="431" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#fef3c7">tok / s</text>
+      <text x="431" y="143" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#94a3b8">STREAM</text>
+    </svg>
+  ) : id === "agent-tui" ? (
+    <svg class="project-art art-agent" viewBox="0 0 520 260" fill="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="agent-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#34d399" stop-opacity="0.26" />
+          <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.06" />
+          <stop offset="100%" stop-color="#06070a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <g opacity="0.18" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1">
+        <line x1="0" y1="65" x2="520" y2="65" />
+        <line x1="0" y1="130" x2="520" y2="130" />
+        <line x1="0" y1="195" x2="520" y2="195" />
+        <line x1="130" y1="0" x2="130" y2="260" />
+        <line x1="260" y1="0" x2="260" y2="260" />
+        <line x1="390" y1="0" x2="390" y2="260" />
+      </g>
+
+      <circle cx="260" cy="130" r="120" fill="url(#agent-glow)" />
+
+      <!-- Terminal frame -->
+      <rect x="64" y="42" width="392" height="176" rx="16" fill="#0b1018" stroke="#34d399" stroke-opacity="0.34" stroke-width="1.25" />
+      <line x1="64" y1="74" x2="456" y2="74" stroke="#ffffff" stroke-opacity="0.08" />
+      <circle cx="84" cy="58" r="3.5" fill="#34d399" />
+      <circle cx="98" cy="58" r="3.5" fill="#38bdf8" fill-opacity="0.7" />
+      <circle cx="112" cy="58" r="3.5" fill="#64748b" />
+      <text x="132" y="62" font-family="JetBrains Mono, monospace" font-size="10" fill="#94a3b8">agent-tui — 3.2 MB RSS</text>
+
+      <!-- Left sidebar pane -->
+      <line x1="176" y1="74" x2="176" y2="218" stroke="#ffffff" stroke-opacity="0.08" />
+      <g font-family="JetBrains Mono, monospace" font-size="9.5">
+        <rect x="78" y="88" width="84" height="22" rx="6" fill="#34d399" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.3" />
+        <text x="88" y="102" fill="#a7f3d0">● local-llm</text>
+        <text x="88" y="128" fill="#64748b">○ remote-01</text>
+        <text x="88" y="150" fill="#64748b">○ eval-run</text>
+        <text x="88" y="198" fill="#38bdf8">60 fps</text>
+      </g>
+
+      <!-- Stream pane -->
+      <g font-family="JetBrains Mono, monospace" font-size="10">
+        <text x="194" y="104" fill="#34d399">› plan</text>
+        <text x="242" y="104" fill="#e2e8f0">inspect repo &amp; run tests</text>
+        <text x="194" y="130" fill="#38bdf8">⚡ tool</text>
+        <text x="242" y="130" fill="#94a3b8">read_file(build.zig)</text>
+        <path d="M194 148 L434 148" stroke="#34d399" stroke-opacity="0.35" stroke-dasharray="4 8" class="art-flow" />
+        <text x="194" y="172" fill="#a7f3d0">✓ done</text>
+        <text x="242" y="172" fill="#cbd5e1">42ms · zero alloc leak</text>
+        <rect x="194" y="188" width="8" height="13" rx="2" fill="#34d399" />
+      </g>
+    </svg>
+  ) : id === "webstudio" ? (
+    <svg class="project-art art-studio" viewBox="0 0 520 260" fill="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="studio-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f472b6" stop-opacity="0.26" />
+          <stop offset="55%" stop-color="#818cf8" stop-opacity="0.09" />
+          <stop offset="100%" stop-color="#06070a" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="studio-curve" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#f472b6" />
+          <stop offset="50%" stop-color="#a78bfa" />
+          <stop offset="100%" stop-color="#38bdf8" />
+        </linearGradient>
+      </defs>
+
+      <g opacity="0.18" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1">
+        <line x1="0" y1="65" x2="520" y2="65" />
+        <line x1="0" y1="130" x2="520" y2="130" />
+        <line x1="0" y1="195" x2="520" y2="195" />
+        <line x1="130" y1="0" x2="130" y2="260" />
+        <line x1="260" y1="0" x2="260" y2="260" />
+        <line x1="390" y1="0" x2="390" y2="260" />
+      </g>
+
+      <circle cx="260" cy="126" r="118" fill="url(#studio-glow)" />
+
+      <!-- Canvas artboard -->
+      <rect x="74" y="42" width="248" height="172" rx="16" fill="#0d111b" stroke="#f472b6" stroke-opacity="0.34" stroke-width="1.25" />
+      <path d="M98 164 C146 66, 214 196, 298 92" stroke="url(#studio-curve)" stroke-width="2.5" fill="none" />
+      <path d="M98 164 C146 66, 214 196, 298 92" stroke="#fbcfe8" stroke-width="1.4" stroke-dasharray="5 12" fill="none" class="art-flow" />
+
+      <!-- Bezier control handles -->
+      <line x1="146" y1="66" x2="98" y2="164" stroke="#f472b6" stroke-opacity="0.4" stroke-dasharray="3 4" />
+      <line x1="214" y1="196" x2="298" y2="92" stroke="#38bdf8" stroke-opacity="0.4" stroke-dasharray="3 4" />
+      <circle cx="98" cy="164" r="5" fill="#0d111b" stroke="#f472b6" stroke-width="2" />
+      <circle cx="298" cy="92" r="5" fill="#0d111b" stroke="#38bdf8" stroke-width="2" />
+      <circle cx="146" cy="66" r="3.5" fill="#f472b6" />
+      <circle cx="214" cy="196" r="3.5" fill="#a78bfa" />
+
+      <!-- Layer inspector -->
+      <g font-family="JetBrains Mono, monospace" font-size="9.5">
+        <rect x="344" y="54" width="114" height="38" rx="10" fill="#0d111a" stroke="#f472b6" stroke-opacity="0.35" />
+        <circle cx="362" cy="73" r="3.5" fill="#f472b6" />
+        <text x="374" y="77" fill="#fce7f3">Vector</text>
+
+        <rect x="344" y="108" width="114" height="38" rx="10" fill="#0d111a" stroke="#ffffff" stroke-opacity="0.14" />
+        <circle cx="362" cy="127" r="3.5" fill="#a78bfa" />
+        <text x="374" y="131" fill="#e2e8f0">Shader</text>
+
+        <rect x="344" y="162" width="114" height="38" rx="10" fill="#0d111a" stroke="#ffffff" stroke-opacity="0.14" />
+        <circle cx="362" cy="181" r="3.5" fill="#38bdf8" />
+        <text x="374" y="185" fill="#cbd5e1">RGBA32</text>
       </g>
     </svg>
   ) : id === "zorm" ? (
@@ -119,7 +279,6 @@ const { id } = Astro.props;
 
       <circle cx="164" cy="130" r="118" fill="url(#zorm-glow)" />
 
-      <!-- Schema fan-out wires -->
       <g stroke="url(#zorm-wire)" stroke-width="1.5" fill="none">
         <path d="M236 112 C288 112, 294 60, 344 60" />
         <path d="M236 130 L344 130" />
@@ -131,7 +290,6 @@ const { id } = Astro.props;
         <path d="M236 148 C288 148, 294 200, 344 200" />
       </g>
 
-      <!-- Centralized schema card -->
       <rect x="44" y="62" width="192" height="136" rx="16" fill="#0d111a" stroke="#a5b4fc" stroke-opacity="0.35" stroke-width="1.25" />
       <rect x="44" y="62" width="192" height="32" rx="16" fill="#ffffff" fill-opacity="0.03" />
       <line x1="44" y1="94" x2="236" y2="94" stroke="#ffffff" stroke-opacity="0.08" />
@@ -149,7 +307,6 @@ const { id } = Astro.props;
         <text x="168" y="176" fill="#34d399">bool</text>
       </g>
 
-      <!-- Dialect targets -->
       <g font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="500">
         <rect x="344" y="40" width="132" height="40" rx="11" fill="#0d111a" stroke="#ffffff" stroke-opacity="0.14" />
         <circle cx="362" cy="60" r="3" fill="#60a5fa" />
@@ -185,7 +342,6 @@ const { id } = Astro.props;
 
       <circle cx="348" cy="130" r="115" fill="url(#gql-glow)" />
 
-      <!-- Query code tile -->
       <rect x="40" y="64" width="164" height="132" rx="16" fill="#0d111a" stroke="#ffffff" stroke-opacity="0.13" />
       <g font-family="JetBrains Mono, monospace" font-size="10.5">
         <text x="56" y="92" fill="#38bdf8">query</text>
@@ -198,7 +354,6 @@ const { id } = Astro.props;
         <text x="56" y="186" fill="#64748b">{"}"}</text>
       </g>
 
-      <!-- Graph edges -->
       <g stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.35">
         <line x1="204" y1="130" x2="286" y2="130" />
         <polygon points="348,54 416,92 416,168 348,206 280,168 280,92" fill="#0c121e" fill-opacity="0.65" />
@@ -209,7 +364,6 @@ const { id } = Astro.props;
 
       <path d="M204 130 L286 130" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="4 9" class="art-flow" />
 
-      <!-- Graph nodes -->
       <g>
         <circle cx="348" cy="54" r="6" fill="#0d111a" stroke="#38bdf8" stroke-width="2" />
         <circle cx="416" cy="92" r="5" fill="#0d111a" stroke="#60a5fa" stroke-width="1.75" />
@@ -223,6 +377,99 @@ const { id } = Astro.props;
 
       <text x="430" y="96" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#7c8aa5">bolt</text>
       <text x="430" y="172" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#7c8aa5">type</text>
+    </svg>
+  ) : id === "ultra-z64" ? (
+    <svg class="project-art art-z64" viewBox="0 0 520 260" fill="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="z64-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.28" />
+          <stop offset="60%" stop-color="#60a5fa" stop-opacity="0.07" />
+          <stop offset="100%" stop-color="#06070a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <g opacity="0.18" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1">
+        <line x1="0" y1="65" x2="520" y2="65" />
+        <line x1="0" y1="130" x2="520" y2="130" />
+        <line x1="0" y1="195" x2="520" y2="195" />
+        <line x1="130" y1="0" x2="130" y2="260" />
+        <line x1="260" y1="0" x2="260" y2="260" />
+        <line x1="390" y1="0" x2="390" y2="260" />
+      </g>
+
+      <circle cx="260" cy="130" r="118" fill="url(#z64-glow)" />
+
+      <!-- Isometric 64-bit core prism -->
+      <g stroke-width="1.5">
+        <polygon points="260,44 334,86 260,128 186,86" fill="#131728" stroke="#a78bfa" stroke-opacity="0.7" />
+        <polygon points="186,86 260,128 260,214 186,172" fill="#0d111e" stroke="#60a5fa" stroke-opacity="0.55" />
+        <polygon points="334,86 260,128 260,214 334,172" fill="#0a0d17" stroke="#34d399" stroke-opacity="0.55" />
+        <polygon points="260,64 310,92 260,120 210,92" fill="none" stroke="#e9d5ff" stroke-opacity="0.45" stroke-dasharray="4 6" class="art-flow" />
+      </g>
+
+      <!-- Register badges -->
+      <g font-family="JetBrains Mono, monospace" font-size="9.5">
+        <rect x="44" y="72" width="96" height="32" rx="9" fill="#0d111a" stroke="#a78bfa" stroke-opacity="0.3" />
+        <text x="92" y="92" text-anchor="middle" fill="#ddd6fe">R4300i</text>
+
+        <rect x="44" y="152" width="96" height="32" rx="9" fill="#0d111a" stroke="#60a5fa" stroke-opacity="0.3" />
+        <text x="92" y="172" text-anchor="middle" fill="#bfdbfe">RSP · RDP</text>
+
+        <rect x="380" y="72" width="96" height="32" rx="9" fill="#0d111a" stroke="#34d399" stroke-opacity="0.3" />
+        <text x="428" y="92" text-anchor="middle" fill="#a7f3d0">64-BIT</text>
+
+        <rect x="380" y="152" width="96" height="32" rx="9" fill="#0d111a" stroke="#ffffff" stroke-opacity="0.14" />
+        <text x="428" y="172" text-anchor="middle" fill="#cbd5e1">ZIG VM</text>
+      </g>
+
+      <g stroke="#a78bfa" stroke-opacity="0.35" stroke-dasharray="4 9" class="art-flow">
+        <line x1="140" y1="88" x2="186" y2="88" />
+        <line x1="140" y1="168" x2="186" y2="168" />
+        <line x1="334" y1="88" x2="380" y2="88" />
+        <line x1="334" y1="168" x2="380" y2="168" />
+      </g>
+    </svg>
+  ) : id === "seki" ? (
+    <svg class="project-art art-seki" viewBox="0 0 520 260" fill="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="seki-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28" />
+          <stop offset="60%" stop-color="#3b82f6" stop-opacity="0.06" />
+          <stop offset="100%" stop-color="#06070a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <g opacity="0.18" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1">
+        <line x1="0" y1="65" x2="520" y2="65" />
+        <line x1="0" y1="130" x2="520" y2="130" />
+        <line x1="0" y1="195" x2="520" y2="195" />
+        <line x1="130" y1="0" x2="130" y2="260" />
+        <line x1="260" y1="0" x2="260" y2="260" />
+        <line x1="390" y1="0" x2="390" y2="260" />
+      </g>
+
+      <circle cx="260" cy="130" r="118" fill="url(#seki-glow)" />
+
+      <!-- Pipeline wire -->
+      <line x1="132" y1="130" x2="386" y2="130" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="1.6" />
+      <line x1="132" y1="130" x2="386" y2="130" stroke="#67e8f9" stroke-width="1.6" stroke-dasharray="6 12" stroke-linecap="round" class="art-flow" />
+
+      <!-- Raw input -->
+      <rect x="40" y="96" width="96" height="68" rx="13" fill="#0d111a" stroke="#ffffff" stroke-opacity="0.14" />
+      <text x="88" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#94a3b8">unknown</text>
+      <text x="88" y="144" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#64748b">JSON</text>
+
+      <!-- Guard core -->
+      <rect x="194" y="76" width="132" height="108" rx="18" fill="#0b1320" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.25" />
+      <circle cx="260" cy="112" r="16" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee" stroke-opacity="0.65" />
+      <path d="M253 112 L258 117 L268 106" stroke="#a5f3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="260" y="150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#ecfeff">s.parse()</text>
+      <text x="260" y="167" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#67e8f9">TYPE GUARD</text>
+
+      <!-- Typed output -->
+      <rect x="384" y="96" width="96" height="68" rx="13" fill="#0d111a" stroke="#34d399" stroke-opacity="0.38" />
+      <text x="432" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#6ee7b7">Valid&lt;T&gt;</text>
+      <text x="432" y="144" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94a3b8">TS INFER</text>
     </svg>
   ) : (
     <svg class="project-art art-default" viewBox="0 0 520 260" fill="none" aria-hidden="true">

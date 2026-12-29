@@ -2,16 +2,106 @@
   "repos": [
     { "id": "bolt", "repository": "dbrrt/bolt", "docs": "docs" },
     {
+      "id": "zlama",
+      "repository": "dbrrt/zlama",
+      "lang": "Zig",
+      "description": "LLM inference engine written from scratch in Zig."
+    },
+    {
+      "id": "agent-tui",
+      "repository": "dbrrt/agent-tui",
+      "lang": "Zig",
+      "description": "Low-memory Terminal UI for local and remote agentic workflows."
+    },
+    {
+      "id": "webstudio",
+      "repository": "dbrrt/webstudio",
+      "lang": "Zig",
+      "description": "Open-source multimedia suite written from scratch in Zig."
+    },
+    {
       "id": "zorm",
       "repository": "dbrrt/zorm",
       "lang": "Zig",
-      "description": "Centralized, type-safe schema. Run any DB dialect."
+      "description": "Fast, no-runtime-bloat struct-to-SQL engine for Zig."
     },
     {
       "id": "graphql-zig-server",
       "repository": "dbrrt/graphql-zig-server",
       "lang": "Zig",
-      "description": "A GraphQL server on bolt for Zig."
+      "description": "Pure-Zig GraphQL server for parsing, validation, and execution."
+    },
+    {
+      "id": "ultra-z64",
+      "repository": "dbrrt/ultra-z64",
+      "lang": "Zig",
+      "description": "Nintendo 64 emulator written in pure Zig."
+    },
+    {
+      "id": "seki",
+      "repository": "dbrrt/seki",
+      "lang": "TypeScript",
+      "description": "Fast, ergonomic schema validator in TypeScript."
+    },
+    {
+      "id": "coface-ui",
+      "repository": "dbrrt/coface-ui",
+      "lang": "TypeScript",
+      "description": "Component toolkit for agentic interfaces."
+    },
+    {
+      "id": "zigtui",
+      "repository": "dbrrt/zigtui",
+      "lang": "Zig",
+      "description": "Terminal User Interface elements in Zig."
+    },
+    {
+      "id": "scaupdb",
+      "repository": "dbrrt/scaupdb",
+      "lang": "Zig",
+      "description": "In-process analytics database in pure Zig."
+    },
+    {
+      "id": "magellan",
+      "repository": "dbrrt/magellan",
+      "lang": "Zig",
+      "description": "Local-first TUI API client alternative to Postman."
+    },
+    {
+      "id": "zstreamkit",
+      "repository": "dbrrt/zstreamkit",
+      "lang": "Zig",
+      "description": "Lightweight Media-over-QUIC in Zig."
+    },
+    {
+      "id": "openmint",
+      "repository": "dbrrt/openmint",
+      "lang": "Zig",
+      "description": "Open-source engine for modern documentation."
+    },
+    {
+      "id": "swivy",
+      "repository": "dbrrt/swivy",
+      "lang": "Zig",
+      "description": "Fast container image security scanner."
+    },
+    {
+      "id": "zerial",
+      "repository": "dbrrt/zerial",
+      "lang": "Zig",
+      "description": "Serialization framework in pure Zig."
+    },
+    {
+      "id": "nosecrypto",
+      "repository": "dbrrt/nosecrypto",
+      "lang": "TypeScript",
+      "description": "Faster cryptography in plain Node.js."
+    },
+    {
+      "id": "zenity",
+      "repository": "dbrrt/zenity",
+      "lang": "Zig",
+      "description": "Unity-like 3D game engine in pure Zig."
     }
   ]
 }

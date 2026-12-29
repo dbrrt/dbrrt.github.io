@@ -25,9 +25,21 @@ interface Props {
   nav: Link[];
   blurb: string;
   start: Link[];
+  immersive?: boolean;
 }
 
-const { title, description, path, brand, brandHref, repo, nav, blurb, start } = Astro.props;
+const {
+  title,
+  description,
+  path,
+  brand,
+  brandHref,
+  repo,
+  nav,
+  blurb,
+  start,
+  immersive = false,
+} = Astro.props;
 const canonical = new URL(path, Astro.site);
 ---
 
@@ -47,7 +59,7 @@ const canonical = new URL(path, Astro.site);
     <meta property="og:type" content="website" />
     <meta name="robots" content="index, follow" />
   </head>
-  <body>
+  <body class:list={[immersive && "is-immersive"]}>
     <div class="bg-canvas" aria-hidden="true">
       <div class="bg-aurora"></div>
       <div class="bg-grid"></div>
@@ -56,72 +68,76 @@ const canonical = new URL(path, Astro.site);
 
     <a class="skip" href="#main">Skip to content</a>
 
-    <header class="site-header" data-header>
-      <div class="wrap">
-        <div class="header-shell">
-          {brand === "dbrrt" ? (
-            <a class="brand" href={brandHref} aria-label={`${brand} home`}>
-              <Mark />
-              <span>{brand}</span>
-            </a>
-          ) : (
-            <nav class="crumb" aria-label="Breadcrumb">
-              <a class="crumb-root" href={import.meta.env.BASE_URL}>dbrrt</a>
-              <span class="crumb-sep" aria-hidden="true">/</span>
-              <a class="brand" href={brandHref}>
+    {!immersive && (
+      <header class="site-header" data-header>
+        <div class="wrap">
+          <div class="header-shell">
+            {brand === "dbrrt" ? (
+              <a class="brand" href={brandHref} aria-label={`${brand} home`}>
                 <Mark />
                 <span>{brand}</span>
               </a>
+            ) : (
+              <nav class="crumb" aria-label="Breadcrumb">
+                <a class="crumb-root" href={import.meta.env.BASE_URL}>dbrrt</a>
+                <span class="crumb-sep" aria-hidden="true">/</span>
+                <a class="brand" href={brandHref}>
+                  <Mark />
+                  <span>{brand}</span>
+                </a>
+              </nav>
+            )}
+
+            <nav class="nav" aria-label="Primary">
+              {nav.map((item) => <a class="nav-link" href={item.href}>{item.label}</a>)}
+              <a class="nav-cta" href={repo} target="_blank" rel="noreferrer">
+                <span>GitHub</span>
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <path d="M3.25 8.75L8.75 3.25M8.75 3.25H4.25M8.75 3.25V7.75" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
             </nav>
-          )}
-
-          <nav class="nav" aria-label="Primary">
-            {nav.map((item) => <a class="nav-link" href={item.href}>{item.label}</a>)}
-            <a class="nav-cta" href={repo} target="_blank" rel="noreferrer">
-              <span>GitHub</span>
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                <path d="M3.25 8.75L8.75 3.25M8.75 3.25H4.25M8.75 3.25V7.75" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-          </nav>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    )}
 
-    <main id="main">
+    <main id="main" class:list={[immersive && "immersive-main"]}>
       <slot name="hero" />
       <slot />
     </main>
 
-    <footer class="footer">
-      <div class="wrap">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <a class="brand" href={brandHref}>
-              <Mark />
-              <span>{brand}</span>
-            </a>
-            <p class="blurb">{blurb}</p>
+    {!immersive && (
+      <footer class="footer">
+        <div class="wrap">
+          <div class="footer-grid">
+            <div class="footer-brand">
+              <a class="brand" href={brandHref}>
+                <Mark />
+                <span>{brand}</span>
+              </a>
+              <p class="blurb">{blurb}</p>
+            </div>
+            <div class="footer-cols">
+              <div class="footer-col">
+                <span class="footer-label">Index</span>
+                {start.map((item) => <a href={item.href}>{item.label}</a>)}
+              </div>
+              <div class="footer-col">
+                <span class="footer-label">Contact &amp; Code</span>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+                <a href={repo} target="_blank" rel="noreferrer">GitHub ↗</a>
+                <a href={`${repo}/issues`} target="_blank" rel="noreferrer">Issues ↗</a>
+              </div>
+            </div>
           </div>
-          <div class="footer-cols">
-            <div class="footer-col">
-              <span class="footer-label">Index</span>
-              {start.map((item) => <a href={item.href}>{item.label}</a>)}
-            </div>
-            <div class="footer-col">
-              <span class="footer-label">Contact &amp; Code</span>
-              <a href={`mailto:${site.email}`}>{site.email}</a>
-              <a href={repo} target="_blank" rel="noreferrer">GitHub ↗</a>
-              <a href={`${repo}/issues`} target="_blank" rel="noreferrer">Issues ↗</a>
-            </div>
+          <div class="legal">
+            <span>© 2026 David Barrat · dbrrt</span>
+            <span class="legal-meta">Built with Astro · Static &amp; Fast</span>
           </div>
         </div>
-        <div class="legal">
-          <span>© 2026 David Barrat · dbrrt</span>
-          <span class="legal-meta">Built with Astro · Static &amp; Fast</span>
-        </div>
-      </div>
-    </footer>
+      </footer>
+    )}
 
     <script>
       import "../scripts/home.ts";
