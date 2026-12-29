@@ -1,7 +1,6 @@
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const finePointer = window.matchMedia("(pointer: fine)").matches;
 
-// Sticky header subtle state (doc pages)
+// Sticky header state (doc pages)
 const header = document.querySelector<HTMLElement>("[data-header]");
 if (header) {
   const syncHeader = () => {
@@ -9,46 +8,6 @@ if (header) {
   };
   syncHeader();
   window.addEventListener("scroll", syncHeader, { passive: true });
-}
-
-// Cursor-reactive bento spotlight & ambient viewport glow
-if (finePointer && !reducedMotion) {
-  const groups = document.querySelectorAll<HTMLElement>("[data-spotlight-group]");
-
-  for (const group of groups) {
-    const cards = Array.from(group.querySelectorAll<HTMLElement>(".spotlight-card"));
-    if (cards.length === 0) continue;
-
-    let rafId = 0;
-    let lastX = 0;
-    let lastY = 0;
-
-    const update = () => {
-      rafId = 0;
-      document.documentElement.style.setProperty("--gx", `${lastX}px`);
-      document.documentElement.style.setProperty("--gy", `${lastY}px`);
-      for (const card of cards) {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${lastX - rect.left}px`);
-        card.style.setProperty("--my", `${lastY - rect.top}px`);
-      }
-    };
-
-    group.addEventListener(
-      "pointermove",
-      (event) => {
-        lastX = event.clientX;
-        lastY = event.clientY;
-        group.classList.add("has-pointer");
-        if (!rafId) rafId = window.requestAnimationFrame(update);
-      },
-      { passive: true },
-    );
-
-    group.addEventListener("pointerleave", () => {
-      group.classList.remove("has-pointer");
-    });
-  }
 }
 
 // Staggered entrance choreography
@@ -73,7 +32,7 @@ if (reveals.length > 0) {
   }
 }
 
-// Project lens filter (spotlights matching tiles & directory rows without breaking the fullscreen bento grid)
+// Project lens filter (highlights matching tiles & directory rows while preserving the connected grid)
 const filterButtons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
 const projectCards = document.querySelectorAll<HTMLElement>("[data-project-card]");
 const projectRows = document.querySelectorAll<HTMLElement>("[data-project-row]");
@@ -103,126 +62,133 @@ for (const button of filterButtons) {
   });
 }
 
-// One-click clipboard copy for email address
-const copyButtons = document.querySelectorAll<HTMLButtonElement>("[data-copy]");
-for (const button of copyButtons) {
-  let resetTimer = 0;
-  const label = button.querySelector<HTMLElement>("[data-copy-label]");
-  const originalText = label?.textContent ?? "";
-
-  button.addEventListener("click", async () => {
-    const value = button.dataset.copy ?? "";
-    if (!value) return;
-
-    try {
-      await navigator.clipboard.writeText(value);
-      button.classList.add("is-copied");
-      if (label) label.textContent = "Copied ✓";
-      window.clearTimeout(resetTimer);
-      resetTimer = window.setTimeout(() => {
-        button.classList.remove("is-copied");
-        if (label) label.textContent = originalText;
-      }, 1800);
-    } catch {
-      window.location.href = `mailto:${value}`;
-    }
-  });
+// Expanded project detail dialog
+interface ProjectDetail {
+  id: string;
+  index: string;
+  name: string;
+  category: string;
+  lang: string;
+  about: string;
+  details: string;
+  chips: string[];
+  href: string;
+  repoUrl: string;
+  repository: string;
+  hasDocs: boolean;
 }
 
-// Immersive contact composer modal
-const composerDialog = document.querySelector<HTMLDialogElement>("[data-composer-dialog]");
-const openComposerButtons = document.querySelectorAll<HTMLButtonElement>("[data-open-composer]");
-const closeComposerButtons = document.querySelectorAll<HTMLButtonElement>("[data-close-composer]");
-const composerInput = document.querySelector<HTMLInputElement>("[data-composer-input]");
+const dataScript = document.getElementById("projects-data");
+const detailDialog = document.querySelector<HTMLDialogElement>("[data-detail-dialog]");
 
-const openComposer = () => {
-  if (!composerDialog || composerDialog.open) return;
-  composerDialog.showModal();
-  window.requestAnimationFrame(() => {
-    composerInput?.focus();
-  });
-};
+if (dataScript && detailDialog) {
+  let projects: ProjectDetail[] = [];
+  try {
+    const parsed = JSON.parse(dataScript.textContent ?? "[]");
+    if (Array.isArray(parsed)) projects = parsed as ProjectDetail[];
+  } catch {
+    projects = [];
+  }
 
-const closeComposer = () => {
-  if (!composerDialog || !composerDialog.open) return;
-  composerDialog.close();
-};
+  const indexEl = detailDialog.querySelector<HTMLElement>("[data-detail-index]");
+  const categoryEl = detailDialog.querySelector<HTMLElement>("[data-detail-category]");
+  const langEl = detailDialog.querySelector<HTMLElement>("[data-detail-lang]");
+  const kindEl = detailDialog.querySelector<HTMLElement>("[data-detail-kind]");
+  const repoEl = detailDialog.querySelector<HTMLElement>("[data-detail-repo]");
+  const titleEl = detailDialog.querySelector<HTMLElement>("[data-detail-title]");
+  const aboutEl = detailDialog.querySelector<HTMLElement>("[data-detail-about]");
+  const detailsEl = detailDialog.querySelector<HTMLElement>("[data-detail-details]");
+  const chipsEl = detailDialog.querySelector<HTMLElement>("[data-detail-chips]");
+  const stageEl = detailDialog.querySelector<HTMLElement>("[data-detail-stage]");
+  const hrefEl = detailDialog.querySelector<HTMLAnchorElement>("[data-detail-href]");
+  const ctaEl = detailDialog.querySelector<HTMLElement>("[data-detail-cta]");
+  const githubEl = detailDialog.querySelector<HTMLAnchorElement>("[data-detail-github]");
+  const prevBtn = detailDialog.querySelector<HTMLButtonElement>("[data-detail-prev]");
+  const nextBtn = detailDialog.querySelector<HTMLButtonElement>("[data-detail-next]");
+  const closeBtn = detailDialog.querySelector<HTMLButtonElement>("[data-detail-close]");
 
-for (const btn of openComposerButtons) {
-  btn.addEventListener("click", openComposer);
-}
+  let activeIndex = 0;
 
-for (const btn of closeComposerButtons) {
-  btn.addEventListener("click", closeComposer);
-}
+  const renderProject = (idx: number) => {
+    if (projects.length === 0) return;
+    activeIndex = (idx + projects.length) % projects.length;
+    const project = projects[activeIndex];
+    if (!project) return;
 
-if (composerDialog) {
-  // Click outside modal shell closes it
-  composerDialog.addEventListener("click", (event) => {
-    if (event.target === composerDialog) {
-      closeComposer();
+    if (indexEl) indexEl.textContent = project.index;
+    if (categoryEl) categoryEl.textContent = project.category;
+    if (langEl) langEl.textContent = project.lang;
+    if (kindEl) kindEl.textContent = project.hasDocs ? "Documentation" : "Project site";
+    if (repoEl) repoEl.textContent = project.repository;
+    if (titleEl) titleEl.textContent = project.name;
+    if (aboutEl) aboutEl.textContent = project.about;
+    if (detailsEl) detailsEl.textContent = project.details;
+
+    if (chipsEl) {
+      const nodes = project.chips.map((chip) => {
+        const span = document.createElement("span");
+        span.className = "chip";
+        span.textContent = chip;
+        return span;
+      });
+      chipsEl.replaceChildren(...nodes);
     }
-  });
 
-  // Keyboard shortcut: press 'C' anywhere (outside inputs) to open composer
-  window.addEventListener("keydown", (event) => {
-    if (event.metaKey || event.ctrlKey || event.altKey) return;
-    const target = event.target as HTMLElement | null;
-    if (
-      target &&
-      (target.tagName === "INPUT" ||
-        target.tagName === "TEXTAREA" ||
-        target.tagName === "SELECT" ||
-        target.isContentEditable)
-    ) {
-      return;
-    }
-    if (event.key.toLowerCase() === "c" && !composerDialog.open) {
-      event.preventDefault();
-      openComposer();
-    }
-  });
-}
+    if (hrefEl) hrefEl.href = project.href;
+    if (ctaEl) ctaEl.textContent = project.hasDocs ? "Read documentation" : "Open project";
+    if (githubEl) githubEl.href = project.repoUrl;
 
-// Contact message composer (builds clean mailto payload)
-const contactForm = document.querySelector<HTMLFormElement>("[data-contact-form]");
-if (contactForm) {
-  const topicButtons = contactForm.querySelectorAll<HTMLButtonElement>("[data-topic]");
-  const statusEl = contactForm.querySelector<HTMLElement>("[data-form-status]");
-  let activeTopic = topicButtons[0]?.dataset.topic ?? "General";
-
-  for (const btn of topicButtons) {
-    btn.addEventListener("click", () => {
-      activeTopic = btn.dataset.topic ?? "General";
-      for (const other of topicButtons) {
-        other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+    if (stageEl) {
+      const template = document.querySelector<HTMLTemplateElement>(
+        `template[data-project-template="${CSS.escape(project.id)}"]`,
+      );
+      if (template) {
+        stageEl.replaceChildren(template.content.cloneNode(true));
+      } else {
+        stageEl.replaceChildren();
       }
+    }
+  };
+
+  const openProjectById = (id: string) => {
+    const idx = projects.findIndex((item) => item.id === id);
+    if (idx === -1) return;
+    renderProject(idx);
+    if (!detailDialog.open) {
+      detailDialog.showModal();
+    }
+  };
+
+  const expandButtons = document.querySelectorAll<HTMLButtonElement>("[data-expand-project]");
+  for (const button of expandButtons) {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const id = button.dataset.expandProject;
+      if (id) openProjectById(id);
     });
   }
 
-  contactForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const email = contactForm.dataset.email ?? "";
-    if (!email) return;
+  prevBtn?.addEventListener("click", () => renderProject(activeIndex - 1));
+  nextBtn?.addEventListener("click", () => renderProject(activeIndex + 1));
+  closeBtn?.addEventListener("click", () => {
+    if (detailDialog.open) detailDialog.close();
+  });
 
-    const data = new FormData(contactForm);
-    const name = String(data.get("name") ?? "").trim();
-    const customSubject = String(data.get("subject") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
-
-    const subject = customSubject
-      ? `[${activeTopic}] ${customSubject}`
-      : `[${activeTopic}] Hello David`;
-
-    const bodyLines = [message];
-    if (name) {
-      bodyLines.push("", `— ${name}`);
+  detailDialog.addEventListener("click", (event) => {
+    if (event.target === detailDialog) {
+      detailDialog.close();
     }
+  });
 
-    const mailto = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
-    if (statusEl) {
-      statusEl.textContent = "Opening your email app…";
+  window.addEventListener("keydown", (event) => {
+    if (!detailDialog.open) return;
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      renderProject(activeIndex - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      renderProject(activeIndex + 1);
     }
-    window.location.href = mailto;
   });
 }

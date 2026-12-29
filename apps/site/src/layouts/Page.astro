@@ -47,7 +47,7 @@ const canonical = new URL(path, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#06070a" />
+    <meta name="theme-color" content="#09090b" />
     <meta name="color-scheme" content="dark" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -60,12 +60,6 @@ const canonical = new URL(path, Astro.site);
     <meta name="robots" content="index, follow" />
   </head>
   <body class:list={[immersive && "is-immersive"]}>
-    <div class="bg-canvas" aria-hidden="true">
-      <div class="bg-aurora"></div>
-      <div class="bg-grid"></div>
-      <div class="bg-grain"></div>
-    </div>
-
     <a class="skip" href="#main">Skip to content</a>
 
     {!immersive && (
@@ -124,16 +118,16 @@ const canonical = new URL(path, Astro.site);
                 {start.map((item) => <a href={item.href}>{item.label}</a>)}
               </div>
               <div class="footer-col">
-                <span class="footer-label">Contact &amp; Code</span>
-                <a href={`mailto:${site.email}`}>{site.email}</a>
+                <span class="footer-label">Links</span>
+                <a href={site.twitter} target="_blank" rel="noreferrer">Twitter / X ↗</a>
                 <a href={repo} target="_blank" rel="noreferrer">GitHub ↗</a>
                 <a href={`${repo}/issues`} target="_blank" rel="noreferrer">Issues ↗</a>
               </div>
             </div>
           </div>
           <div class="legal">
-            <span>© 2026 David Barrat · dbrrt</span>
-            <span class="legal-meta">Built with Astro · Static &amp; Fast</span>
+            <span>© 2026 {site.name} · {site.handle}</span>
+            <span class="legal-meta">Built with Astro</span>
           </div>
         </div>
       </footer>

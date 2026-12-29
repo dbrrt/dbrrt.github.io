@@ -10,57 +10,118 @@ const root = import.meta.env.BASE_URL;
 const description = "I work on platforms, DevOps, the web, and security.";
 const docs = await getCollection("docs");
 
-const metaById: Record<string, { category: string; chips: string[]; accent: string }> = {
+const metaById: Record<
+  string,
+  { category: string; chips: string[]; details: string }
+> = {
   bolt: {
     category: "Protocol Engine",
-    chips: ["HTTP/1.1", "HTTP/2", "HTTP/3", "gRPC"],
-    accent: "sky",
+    chips: ["HTTP/1.1", "HTTP/2", "HTTP/3", "gRPC", "TLS 1.3"],
+    details:
+      "A low-overhead Zig transport framework unifying HTTP/1.1, HTTP/2, HTTP/3 over QUIC, and gRPC behind a single predictable handler interface with built-in TLS, limits, and protobuf support.",
   },
   zlama: {
     category: "AI Inference",
-    chips: ["LLM", "GGUF", "SIMD"],
-    accent: "amber",
+    chips: ["LLM", "GGUF", "SIMD", "Quantization"],
+    details:
+      "An LLM inference engine written from scratch in Zig with zero external runtime dependencies, focused on tight memory layout, quantized weights, and fast local token streaming.",
   },
   "agent-tui": {
     category: "Agentic TUI",
-    chips: ["Low-mem", "Agents"],
-    accent: "emerald",
+    chips: ["Low-memory", "Local & Remote", "Agents"],
+    details:
+      "A lightweight Terminal UI built in Zig for driving local and remote agentic coding and evaluation workflows with minimal memory footprint and responsive keyboard control.",
   },
   webstudio: {
     category: "Multimedia Suite",
-    chips: ["Graphics", "From scratch"],
-    accent: "rose",
+    chips: ["Image Editing", "Vector", "Shaders"],
+    details:
+      "An open-source multimedia and image-editing suite written from scratch in Zig, combining high-performance pixel pipelines, layered composition, and clean native tooling.",
   },
   zorm: {
     category: "Data Layer",
-    chips: ["Struct→SQL", "Type-safe"],
-    accent: "indigo",
+    chips: ["Struct→SQL", "PostgreSQL", "SQLite", "MySQL"],
+    details:
+      "A compile-time struct-to-SQL engine for Zig with zero runtime bloat. Define schemas once as plain Zig types and target multiple SQL dialects safely.",
   },
   "graphql-zig-server": {
     category: "API Runtime",
-    chips: ["GraphQL", "On bolt"],
-    accent: "sky",
+    chips: ["GraphQL", "AST", "Subscriptions", "On bolt"],
+    details:
+      "A pure-Zig GraphQL server handling schema parsing, validation, execution, and subscriptions directly on top of bolt for predictable low-latency APIs.",
   },
   "ultra-z64": {
     category: "Emulator",
-    chips: ["N64", "R4300i"],
-    accent: "violet",
+    chips: ["N64", "MIPS R4300i", "RSP / RDP"],
+    details:
+      "A Nintendo 64 emulator implemented in pure Zig, modeling the 64-bit R4300i CPU, memory bus, and graphics/audio co-processors from the ground up.",
   },
   seki: {
     category: "Validation",
-    chips: ["Schema", "Type-safe"],
-    accent: "cyan",
+    chips: ["TypeScript", "Schema", "Type Inference"],
+    details:
+      "A minimal, ergonomic runtime schema validator for TypeScript with strict static type inference and small bundle footprint.",
   },
-  "coface-ui": { category: "Agent UI", chips: [], accent: "cyan" },
-  zigtui: { category: "Terminal UI", chips: [], accent: "emerald" },
-  scaupdb: { category: "Analytics DB", chips: [], accent: "indigo" },
-  magellan: { category: "TUI API Client", chips: [], accent: "sky" },
-  zstreamkit: { category: "Media / QUIC", chips: [], accent: "violet" },
-  openmint: { category: "Docs Engine", chips: [], accent: "emerald" },
-  swivy: { category: "Security", chips: [], accent: "rose" },
-  zerial: { category: "Serialization", chips: [], accent: "amber" },
-  nosecrypto: { category: "Cryptography", chips: [], accent: "cyan" },
-  zenity: { category: "3D Engine", chips: [], accent: "violet" },
+  "coface-ui": {
+    category: "Agent UI",
+    chips: ["TypeScript", "Components", "Agents"],
+    details:
+      "A focused UI component toolkit tailored for conversational and tool-calling agent interfaces.",
+  },
+  zigtui: {
+    category: "Terminal UI",
+    chips: ["Zig", "Layout", "Widgets"],
+    details:
+      "Composable Terminal User Interface primitives and layout widgets in pure Zig for building crisp, low-overhead CLI applications.",
+  },
+  scaupdb: {
+    category: "Analytics DB",
+    chips: ["Zig", "In-Process", "OLAP"],
+    details:
+      "An embedded, in-process analytical database written in pure Zig designed for fast columnar scans without external server overhead.",
+  },
+  magellan: {
+    category: "TUI API Client",
+    chips: ["Zig", "Local-first", "HTTP"],
+    details:
+      "A fast, local-first terminal API client built as a lightweight, keyboard-driven alternative to Postman and Insomnia.",
+  },
+  zstreamkit: {
+    category: "Media / QUIC",
+    chips: ["Zig", "MoQ", "Streaming"],
+    details:
+      "A lightweight Media-over-QUIC transport toolkit in Zig for low-latency real-time audio and video streaming.",
+  },
+  openmint: {
+    category: "Docs Engine",
+    chips: ["Zig", "Markdown", "Static"],
+    details:
+      "An open-source documentation engine written in Zig for building fast, structured developer documentation sites.",
+  },
+  swivy: {
+    category: "Security",
+    chips: ["Zig", "Containers", "Scanning"],
+    details:
+      "A high-speed container image vulnerability scanner built in Zig for fast local and CI security checks.",
+  },
+  zerial: {
+    category: "Serialization",
+    chips: ["Zig", "Binary", "Zero-copy"],
+    details:
+      "A pure-Zig serialization framework focused on predictable encoding, minimal allocations, and clean comptime ergonomics.",
+  },
+  nosecrypto: {
+    category: "Cryptography",
+    chips: ["TypeScript", "Node.js", "Crypto"],
+    details:
+      "High-performance cryptographic primitives and utilities built for plain Node.js environments.",
+  },
+  zenity: {
+    category: "3D Engine",
+    chips: ["Zig", "3D", "Engine"],
+    details:
+      "A pure-Zig 3D game engine inspired by modern component-based editors and real-time rendering pipelines.",
+  },
 };
 
 const projects = repos.flatMap((repo, index) => {
@@ -79,9 +140,10 @@ const projects = repos.flatMap((repo, index) => {
       langKey: lang.toLowerCase().includes("type") ? "ts" : lang.toLowerCase(),
       category: meta?.category ?? "Open Source",
       chips: meta?.chips ?? [],
-      accent: meta?.accent ?? "sky",
+      details: meta?.details ?? about,
       href: `${root}${repo.id}/`,
       repoUrl: `https://github.com/${repo.repository}`,
+      repository: repo.repository,
       hasDocs,
       kind: hasDocs ? "docs" : "site",
       about,
@@ -93,16 +155,14 @@ const featured = projects[0];
 const showcaseProjects = projects.slice(1, 8);
 const directoryProjects = projects.slice(8);
 
-const topics = ["General", "Project question", "Collaboration", "Consulting"];
-
 const nav = [
   { href: "#projects", label: "Projects" },
-  { href: "#contact", label: "Contact" },
+  { href: "#connect", label: "Links" },
 ];
 ---
 
 <Page
-  title={`${site.name} — Projects & Contact`}
+  title={`${site.name} — Projects`}
   description={description}
   path="/"
   brand={site.handle}
@@ -113,47 +173,36 @@ const nav = [
   start={nav}
   immersive={true}
 >
-  <div class="fs-bento" data-spotlight-group data-project-grid>
-    <!-- Row 1, Col 1–4: Identity / Command Tile -->
+  <div class="fs-bento" data-project-grid>
+    <!-- Row 1, Col 1–4: Identity Tile -->
     <section
-      class="fs-tile fs-tile-identity spotlight-card"
+      class="fs-tile fs-tile-identity"
       aria-label="Introduction"
       data-reveal
       style="--delay: 0ms"
     >
-      <div class="identity-ornament" aria-hidden="true">
-        <svg viewBox="0 0 420 340" fill="none">
-          <circle cx="360" cy="40" r="220" stroke="currentColor" stroke-opacity="0.1" />
-          <circle cx="360" cy="40" r="150" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="3 7" />
-          <circle cx="360" cy="40" r="82" stroke="currentColor" stroke-opacity="0.2" />
-        </svg>
-      </div>
-
       <header class="fs-tile-top">
         <a class="brand" href={root} aria-label={`${site.handle} home`}>
           <Mark />
           <span>{site.handle}</span>
         </a>
-        <div class="fs-top-pills">
-          <span class="badge badge-live">Reachable</span>
-          <span class="badge">{projects.length} Live</span>
-        </div>
+        <span class="mono-meta">{projects.length} projects</span>
       </header>
 
       <div class="identity-main">
         <h1 class="fs-display">{site.name}</h1>
         <p class="fs-lede">
-          {description} Building minimal, high-performance systems in Zig &amp; TypeScript.
+          {description} Minimal systems in Zig and TypeScript.
         </p>
         <p class="fs-edu-inline">
           <span>M.Sc. &amp; B.Sc. Computer Science</span>
-          <span class="eyebrow-sep" aria-hidden="true">·</span>
-          <span>UBS, France</span>
+          <span aria-hidden="true">·</span>
+          <span>UBS</span>
         </p>
       </div>
 
       <div class="identity-dock">
-        <div class="filter-bar fs-filter" role="group" aria-label="Highlight projects">
+        <div class="filter-bar fs-filter" role="group" aria-label="Filter projects">
           <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">
             All <span class="filter-count">{projects.length}</span>
           </button>
@@ -173,36 +222,46 @@ const nav = [
     <!-- Row 1, Col 5–9: Featured Project Showcase (bolt) -->
     {featured && (
       <article
-        class="fs-tile fs-tile-featured fs-project spotlight-card"
+        class="fs-tile fs-tile-featured fs-project"
         data-project-card
+        data-project-id={featured.id}
         data-kind={featured.kind}
         data-lang={featured.langKey}
-        data-accent={featured.accent}
         data-reveal
-        style="--delay: 45ms"
+        style="--delay: 35ms"
       >
         <div class="fs-stage fs-stage-featured" aria-hidden="true">
           <ProjectArt id={featured.id} />
         </div>
 
-        <div class="fs-tile-top fs-overlay-top">
+        <div class="fs-tile-top">
           <div class="card-meta">
             <span class="card-index">{featured.index}</span>
             <span class="card-category">{featured.category}</span>
           </div>
-          <div class="card-badges">
-            <span class="badge badge-accent">{featured.lang}</span>
-            <span class="badge">{featured.hasDocs ? "Docs hosted" : "Site"}</span>
+          <div class="tile-controls">
+            <button
+              class="expand-btn"
+              type="button"
+              data-expand-project={featured.id}
+              aria-label={`Expand ${featured.name} details`}
+            >
+              <span>Details</span>
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M7.5 1.5h3v3M4.5 10.5h-3v-3M10.5 1.5L6.75 5.25M1.5 10.5l3.75-3.75" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <span class="meta-tag">{featured.lang}</span>
             <a
-              class="icon-btn"
+              class="icon-btn icon-btn-sm"
               href={featured.repoUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label={`${featured.name} source on GitHub`}
-              title="View source on GitHub"
+              aria-label={`${featured.name} on GitHub`}
+              title="GitHub"
             >
-              <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                <path d="M3.25 8.75L8.75 3.25M8.75 3.25H4.25M8.75 3.25V7.75" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M3.25 8.75L8.75 3.25M8.75 3.25H4.25M8.75 3.25V7.75" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
           </div>
@@ -217,107 +276,109 @@ const nav = [
           </div>
           <div class="fs-project-foot">
             <div class="chip-list">
-              {featured.chips.map((chip) => <span class="chip">{chip}</span>)}
+              {featured.chips.slice(0, 4).map((chip) => <span class="chip">{chip}</span>)}
             </div>
             <span class="card-cta" aria-hidden="true">
-              {featured.hasDocs ? "Read docs" : "Open site"}
-              <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
-                <path d="M3 7h8m0 0L7.5 3.5M11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
+              {featured.hasDocs ? "Read docs →" : "Open →"}
             </span>
           </div>
         </div>
       </article>
     )}
 
-    <!-- Row 1, Col 10–12: Direct Contact Tile -->
+    <!-- Row 1, Col 10–12: Connect Tile (Twitter & GitHub only) -->
     <section
-      class="fs-tile fs-tile-contact spotlight-card"
-      id="contact"
-      aria-label="Direct contact"
+      class="fs-tile fs-tile-connect"
+      id="connect"
+      aria-label="Links"
       data-reveal
-      style="--delay: 90ms"
+      style="--delay: 70ms"
     >
-      <div class="connect-ornament" aria-hidden="true">
-        <svg viewBox="0 0 320 220" fill="none">
-          <circle cx="264" cy="24" r="135" stroke="currentColor" stroke-opacity="0.13" />
-          <circle cx="264" cy="24" r="84" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="4 6" />
-        </svg>
-      </div>
-
       <div class="fs-tile-top">
         <div class="card-meta">
           <span class="card-index">00</span>
-          <span class="card-category">Contact</span>
+          <span class="card-category">Links</span>
         </div>
-        <button
-          class="mini-copy"
-          type="button"
-          data-copy={site.email}
-          aria-label={`Copy ${site.email}`}
-        >
-          <span data-copy-label>Copy email</span>
-        </button>
+        <span class="mono-meta">Switzerland</span>
       </div>
 
-      <div class="fs-channels">
-        <a class="fs-channel" href={`mailto:${site.email}`}>
-          <span class="channel-k">Email</span>
-          <span class="channel-v">{site.email}</span>
+      <div class="connect-links">
+        <a class="connect-row" href={site.twitter} target="_blank" rel="noreferrer">
+          <div class="connect-row-left">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+            <div class="connect-labels">
+              <span class="connect-k">Twitter / X</span>
+              <span class="connect-v">{site.twitterHandle}</span>
+            </div>
+          </div>
           <span class="channel-arrow" aria-hidden="true">↗</span>
         </a>
 
-        <a class="fs-channel" href={site.github} target="_blank" rel="noreferrer">
-          <span class="channel-k">GitHub</span>
-          <span class="channel-v">github.com/{site.handle}</span>
+        <a class="connect-row" href={site.github} target="_blank" rel="noreferrer">
+          <div class="connect-row-left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+            </svg>
+            <div class="connect-labels">
+              <span class="connect-k">GitHub</span>
+              <span class="connect-v">github.com/{site.handle}</span>
+            </div>
+          </div>
           <span class="channel-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
 
-      <div class="fs-contact-foot">
-        <button class="btn solid btn-full fs-compose-trigger" type="button" data-open-composer>
-          <span>Compose note</span>
-          <kbd class="kbd-hint" aria-hidden="true">C</kbd>
-        </button>
-        <footer class="fs-colophon">
-          <span>© 2026 {site.name}</span>
-          <span>{site.handle}.github.io</span>
-        </footer>
-      </div>
+      <footer class="fs-colophon">
+        <span>© 2026 {site.name}</span>
+        <span>Hover any tile to expand</span>
+      </footer>
     </section>
 
-    <!-- Row 2 & Row 3: 7 Bespoke Visual Project Tiles -->
+    <!-- Row 2 & Row 3: 7 Visual Project Tiles -->
     {showcaseProjects.map((project, idx) => (
       <article
-        class="fs-tile fs-tile-project fs-project spotlight-card"
+        class="fs-tile fs-tile-project fs-project"
         data-project-card
+        data-project-id={project.id}
         data-kind={project.kind}
         data-lang={project.langKey}
-        data-accent={project.accent}
         data-reveal
-        style={`--delay: ${130 + idx * 35}ms`}
+        style={`--delay: ${100 + idx * 30}ms`}
       >
         <div class="fs-stage" aria-hidden="true">
           <ProjectArt id={project.id} />
         </div>
 
-        <div class="fs-tile-top fs-overlay-top">
+        <div class="fs-tile-top">
           <div class="card-meta">
             <span class="card-index">{project.index}</span>
             <span class="card-category">{project.category}</span>
           </div>
-          <div class="card-badges">
-            <span class="badge badge-accent">{project.lang === "TypeScript" ? "TS" : project.lang}</span>
+          <div class="tile-controls">
+            <button
+              class="expand-btn"
+              type="button"
+              data-expand-project={project.id}
+              aria-label={`Expand ${project.name} details`}
+            >
+              <span>Expand</span>
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M7.5 1.5h3v3M4.5 10.5h-3v-3M10.5 1.5L6.75 5.25M1.5 10.5l3.75-3.75" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <span class="meta-tag">{project.lang === "TypeScript" ? "TS" : project.lang}</span>
             <a
               class="icon-btn icon-btn-sm"
               href={project.repoUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label={`${project.name} source on GitHub`}
-              title="View source on GitHub"
+              aria-label={`${project.name} on GitHub`}
+              title="GitHub"
             >
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                <path d="M3.25 8.75L8.75 3.25M8.75 3.25H4.25M8.75 3.25V7.75" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M3.25 8.75L8.75 3.25M8.75 3.25H4.25M8.75 3.25V7.75" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
           </div>
@@ -332,31 +393,26 @@ const nav = [
           </div>
           <div class="fs-project-foot">
             <div class="chip-list">
-              {project.chips.map((chip) => <span class="chip">{chip}</span>)}
+              {project.chips.slice(0, 2).map((chip) => <span class="chip">{chip}</span>)}
             </div>
-            <span class="card-cta" aria-hidden="true">
-              Open
-              <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
-                <path d="M3 7h8m0 0L7.5 3.5M11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
+            <span class="card-cta" aria-hidden="true">Open →</span>
           </div>
         </div>
       </article>
     ))}
 
-    <!-- Row 3, Col 10–12: Live Project Directory Tile (10 more projects) -->
+    <!-- Row 3, Col 10–12: More Projects Directory Tile -->
     {directoryProjects.length > 0 && (
       <section
-        class="fs-tile fs-tile-directory spotlight-card"
+        class="fs-tile fs-tile-directory"
         aria-label="More projects"
         data-reveal
-        style="--delay: 375ms"
+        style="--delay: 310ms"
       >
         <div class="fs-tile-top">
           <div class="card-meta">
             <span class="card-index">+{String(directoryProjects.length).padStart(2, "0")}</span>
-            <span class="card-category">More Projects</span>
+            <span class="card-category">More</span>
           </div>
           <a
             class="dir-all-link"
@@ -364,7 +420,7 @@ const nav = [
             target="_blank"
             rel="noreferrer"
           >
-            All repos ↗
+            GitHub ↗
           </a>
         </div>
 
@@ -377,11 +433,20 @@ const nav = [
               data-lang={project.langKey}
             >
               <a class="dir-link" href={project.href}>
-                <span class:list={["lang-dot", `lang-dot-${project.langKey}`]} aria-hidden="true"></span>
                 <span class="dir-name">{project.name}</span>
                 <span class="dir-cat">{project.category}</span>
-                <span class="dir-arrow" aria-hidden="true">→</span>
               </a>
+              <button
+                class="dir-expand"
+                type="button"
+                data-expand-project={project.id}
+                aria-label={`Expand ${project.name} details`}
+                title="Expand details"
+              >
+                <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <path d="M7.5 1.5h3v3M4.5 10.5h-3v-3M10.5 1.5L6.75 5.25M1.5 10.5l3.75-3.75" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
             </li>
           ))}
         </ul>
@@ -389,94 +454,90 @@ const nav = [
     )}
   </div>
 
-  <!-- Immersive Glassmorphic Contact Composer Modal -->
+  <!-- Hidden templates for crisp expanded detail previews (all 18 projects) -->
+  <div hidden aria-hidden="true">
+    {projects.map((project) => (
+      <template data-project-template={project.id}>
+        <ProjectArt id={project.id} />
+      </template>
+    ))}
+  </div>
+
+  <script
+    id="projects-data"
+    type="application/json"
+    set:html={JSON.stringify(
+      projects.map((p) => ({
+        id: p.id,
+        index: p.index,
+        name: p.name,
+        category: p.category,
+        lang: p.lang,
+        about: p.about,
+        details: p.details,
+        chips: p.chips,
+        href: p.href,
+        repoUrl: p.repoUrl,
+        repository: p.repository,
+        hasDocs: p.hasDocs,
+      })),
+    )}
+  />
+
+  <!-- Minimalist Expanded Project Detail Sheet -->
   <dialog
-    class="composer-dialog"
-    data-composer-dialog
-    aria-labelledby="composer-title"
+    class="detail-dialog"
+    data-detail-dialog
+    aria-labelledby="detail-title"
   >
-    <div class="composer-shell">
-      <div class="composer-head">
+    <div class="detail-shell">
+      <div class="detail-bar">
         <div class="card-meta">
-          <span class="card-index">MSG</span>
-          <span class="card-category" id="composer-title">Direct Note to {site.name}</span>
+          <span class="card-index" data-detail-index>01</span>
+          <span class="card-category" data-detail-category>Category</span>
         </div>
-        <button
-          class="icon-btn"
-          type="button"
-          data-close-composer
-          aria-label="Close message composer"
-          title="Close (Esc)"
-        >
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M3.5 3.5l7 7m0-7-7 7" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" />
-          </svg>
-        </button>
+
+        <div class="detail-nav">
+          <button class="detail-nav-btn" type="button" data-detail-prev aria-label="Previous project" title="Previous (←)">
+            ←
+          </button>
+          <button class="detail-nav-btn" type="button" data-detail-next aria-label="Next project" title="Next (→)">
+            →
+          </button>
+          <button class="detail-nav-btn" type="button" data-detail-close aria-label="Close details" title="Close (Esc)">
+            ✕
+          </button>
+        </div>
       </div>
 
-      <form class="contact-form" data-contact-form data-email={site.email}>
-        <div class="topic-row" role="group" aria-label="Message topic">
-          {topics.map((topic, idx) => (
-            <button
-              class="topic-pill"
-              type="button"
-              data-topic={topic}
-              aria-pressed={idx === 0 ? "true" : "false"}
-            >
-              {topic}
-            </button>
-          ))}
-        </div>
+      <div class="detail-grid">
+        <div class="detail-stage" data-detail-stage></div>
 
-        <div class="field-row">
-          <label class="field">
-            <span>Your name</span>
-            <input
-              type="text"
-              name="name"
-              autocomplete="name"
-              placeholder="Alex"
-              data-composer-input
-            />
-          </label>
-          <label class="field">
-            <span>Subject</span>
-            <input
-              type="text"
-              name="subject"
-              placeholder="About bolt / collaboration..."
-              data-subject-input
-            />
-          </label>
-        </div>
+        <div class="detail-body">
+          <div class="detail-badges">
+            <span class="meta-tag" data-detail-lang>Zig</span>
+            <span class="meta-tag" data-detail-kind>Project site</span>
+            <span class="mono-meta" data-detail-repo>dbrrt/bolt</span>
+          </div>
 
-        <label class="field">
-          <span>Message</span>
-          <textarea
-            name="message"
-            rows="4"
-            required
-            placeholder="Tell me what you're working on or how I can help..."
-          ></textarea>
-        </label>
+          <h2 class="detail-title" id="detail-title" data-detail-title>Project</h2>
+          <p class="detail-about" data-detail-about></p>
+          <p class="detail-desc" data-detail-details></p>
 
-        <div class="form-actions">
-          <button class="btn solid" type="submit">
-            <span>Send via email app</span>
-            <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-              <path d="M3.25 8.75L8.75 3.25M8.75 3.25H4.25M8.75 3.25V7.75" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </button>
-          <button
-            class="btn ghost"
-            type="button"
-            data-copy={site.email}
-          >
-            <span data-copy-label>Copy {site.email}</span>
-          </button>
-          <span class="form-status" data-form-status role="status" aria-live="polite"></span>
+          <div class="chip-list detail-chips" data-detail-chips></div>
+
+          <div class="detail-actions">
+            <a class="btn solid" href="#" data-detail-href>
+              <span data-detail-cta>Open project</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn ghost" href="#" target="_blank" rel="noreferrer" data-detail-github>
+              <span>GitHub</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
-      </form>
+      </div>
     </div>
   </dialog>
 </Page>
