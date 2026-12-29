@@ -1,69 +1,4 @@
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// Sticky header state (doc pages)
-const header = document.querySelector<HTMLElement>("[data-header]");
-if (header) {
-  const syncHeader = () => {
-    header.classList.toggle("is-scrolled", window.scrollY > 20);
-  };
-  syncHeader();
-  window.addEventListener("scroll", syncHeader, { passive: true });
-}
-
-// Staggered entrance choreography
-const reveals = document.querySelectorAll<HTMLElement>("[data-reveal]");
-if (reveals.length > 0) {
-  if (reducedMotion || !("IntersectionObserver" in window)) {
-    for (const el of reveals) el.classList.add("is-visible");
-  } else {
-    document.documentElement.classList.add("js-reveal");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { rootMargin: "0px 0px -24px 0px", threshold: 0.02 },
-    );
-    for (const el of reveals) observer.observe(el);
-  }
-}
-
-// Project lens filter (highlights matching tiles & directory rows while preserving the connected grid)
-const filterButtons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
-const projectCards = document.querySelectorAll<HTMLElement>("[data-project-card]");
-const projectRows = document.querySelectorAll<HTMLElement>("[data-project-row]");
-
-const matchesFilter = (el: HTMLElement, filter: string) => {
-  if (filter === "all") return true;
-  if (filter === "docs" || filter === "site") return el.dataset.kind === filter;
-  return el.dataset.lang === filter;
-};
-
-for (const button of filterButtons) {
-  button.addEventListener("click", () => {
-    const filter = button.dataset.filter ?? "all";
-    const isFiltering = filter !== "all";
-    for (const btn of filterButtons) {
-      btn.setAttribute("aria-pressed", btn === button ? "true" : "false");
-    }
-    for (const card of projectCards) {
-      const matches = matchesFilter(card, filter);
-      card.classList.toggle("is-dimmed", !matches);
-      card.classList.toggle("is-matched", isFiltering && matches);
-    }
-    for (const row of projectRows) {
-      const matches = matchesFilter(row, filter);
-      row.classList.toggle("is-dimmed", !matches);
-    }
-  });
-}
-
-// Expanded project detail dialog
-interface ProjectDetail {
+interface ProjectItem {
   id: string;
   index: string;
   name: string;
@@ -72,123 +7,300 @@ interface ProjectDetail {
   about: string;
   details: string;
   chips: string[];
+  tint: string;
   href: string;
+  docsHref: string | null;
   repoUrl: string;
   repository: string;
   hasDocs: boolean;
 }
 
-const dataScript = document.getElementById("projects-data");
-const detailDialog = document.querySelector<HTMLDialogElement>("[data-detail-dialog]");
+// Sticky header state (documentation pages)
+const header = document.querySelector<HTMLElement>("[data-header]");
+if (header) {
+  const syncHeader = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 12);
+  };
+  syncHeader();
+  window.addEventListener("scroll", syncHeader, { passive: true });
+}
 
-if (dataScript && detailDialog) {
-  let projects: ProjectDetail[] = [];
+// Minimalist portfolio shell (home page)
+const portfolio = document.querySelector<HTMLElement>("[data-portfolio]");
+const narrative = document.querySelector<HTMLElement>("[data-narrative]");
+const dataScript = document.getElementById("projects-data");
+
+if (portfolio && narrative && dataScript) {
+  let projects: ProjectItem[] = [];
   try {
     const parsed = JSON.parse(dataScript.textContent ?? "[]");
-    if (Array.isArray(parsed)) projects = parsed as ProjectDetail[];
+    if (Array.isArray(parsed)) projects = parsed as ProjectItem[];
   } catch {
     projects = [];
   }
 
-  const indexEl = detailDialog.querySelector<HTMLElement>("[data-detail-index]");
-  const categoryEl = detailDialog.querySelector<HTMLElement>("[data-detail-category]");
-  const langEl = detailDialog.querySelector<HTMLElement>("[data-detail-lang]");
-  const kindEl = detailDialog.querySelector<HTMLElement>("[data-detail-kind]");
-  const repoEl = detailDialog.querySelector<HTMLElement>("[data-detail-repo]");
-  const titleEl = detailDialog.querySelector<HTMLElement>("[data-detail-title]");
-  const aboutEl = detailDialog.querySelector<HTMLElement>("[data-detail-about]");
-  const detailsEl = detailDialog.querySelector<HTMLElement>("[data-detail-details]");
-  const chipsEl = detailDialog.querySelector<HTMLElement>("[data-detail-chips]");
-  const stageEl = detailDialog.querySelector<HTMLElement>("[data-detail-stage]");
-  const hrefEl = detailDialog.querySelector<HTMLAnchorElement>("[data-detail-href]");
-  const ctaEl = detailDialog.querySelector<HTMLElement>("[data-detail-cta]");
-  const githubEl = detailDialog.querySelector<HTMLAnchorElement>("[data-detail-github]");
-  const prevBtn = detailDialog.querySelector<HTMLButtonElement>("[data-detail-prev]");
-  const nextBtn = detailDialog.querySelector<HTMLButtonElement>("[data-detail-next]");
-  const closeBtn = detailDialog.querySelector<HTMLButtonElement>("[data-detail-close]");
+  const views = {
+    gallery: portfolio.querySelector<HTMLElement>('[data-view="gallery"]'),
+    project: portfolio.querySelector<HTMLElement>('[data-view="project"]'),
+    about: portfolio.querySelector<HTMLElement>('[data-view="about"]'),
+    index: portfolio.querySelector<HTMLElement>('[data-view="index"]'),
+  };
 
-  let activeIndex = 0;
+  const navItems = portfolio.querySelectorAll<HTMLElement>("[data-nav-item]");
+  const visualEl = portfolio.querySelector<HTMLElement>("[data-sheet-visual]");
+  const nameEl = portfolio.querySelector<HTMLElement>("[data-sheet-name]");
+  const titleEl = portfolio.querySelector<HTMLElement>("[data-sheet-title]");
+  const aboutEl = portfolio.querySelector<HTMLElement>("[data-sheet-about]");
+  const categoryEl = portfolio.querySelector<HTMLElement>("[data-sheet-category]");
+  const langEl = portfolio.querySelector<HTMLElement>("[data-sheet-lang]");
+  const repoEl = portfolio.querySelector<HTMLAnchorElement>("[data-sheet-repo]");
+  const primaryEl = portfolio.querySelector<HTMLAnchorElement>("[data-sheet-primary]");
+  const detailsEl = portfolio.querySelector<HTMLElement>("[data-sheet-details]");
+  const chipsEl = portfolio.querySelector<HTMLElement>("[data-sheet-chips]");
+  const docsBtn = portfolio.querySelector<HTMLAnchorElement>("[data-sheet-docs]");
+  const githubBtn = portfolio.querySelector<HTMLAnchorElement>("[data-sheet-github]");
+  const prevBtn = portfolio.querySelector<HTMLButtonElement>("[data-sheet-prev]");
+  const nextBtn = portfolio.querySelector<HTMLButtonElement>("[data-sheet-next]");
 
-  const renderProject = (idx: number) => {
-    if (projects.length === 0) return;
-    activeIndex = (idx + projects.length) % projects.length;
-    const project = projects[activeIndex];
-    if (!project) return;
+  type Mode = "gallery" | "project" | "about" | "index";
+  let mode: Mode = "gallery";
+  let activeProjectIndex = 0;
+  let activeKey: string | null = null;
 
-    if (indexEl) indexEl.textContent = project.index;
-    if (categoryEl) categoryEl.textContent = project.category;
-    if (langEl) langEl.textContent = project.lang;
-    if (kindEl) kindEl.textContent = project.hasDocs ? "Documentation" : "Project site";
-    if (repoEl) repoEl.textContent = project.repository;
-    if (titleEl) titleEl.textContent = project.name;
-    if (aboutEl) aboutEl.textContent = project.about;
-    if (detailsEl) detailsEl.textContent = project.details;
+  const setHash = (value: string | null) => {
+    const target = value ? `#${value}` : `${window.location.pathname}${window.location.search}`;
+    const current = window.location.hash ? window.location.hash : `${window.location.pathname}${window.location.search}`;
+    if (current !== target) {
+      history.replaceState(null, "", target);
+    }
+  };
 
-    if (chipsEl) {
-      const nodes = project.chips.map((chip) => {
-        const span = document.createElement("span");
-        span.className = "chip";
-        span.textContent = chip;
-        return span;
-      });
-      chipsEl.replaceChildren(...nodes);
+  const syncSidebar = (key: string | null) => {
+    activeKey = key;
+    if (key) {
+      narrative.setAttribute("data-open", key);
+      portfolio.setAttribute("data-open", key);
+    } else {
+      narrative.removeAttribute("data-open");
+      portfolio.removeAttribute("data-open");
     }
 
-    if (hrefEl) hrefEl.href = project.href;
-    if (ctaEl) ctaEl.textContent = project.hasDocs ? "Read documentation" : "Open project";
-    if (githubEl) githubEl.href = project.repoUrl;
+    for (const item of navItems) {
+      const isMatch = key !== null && item.dataset.navItem === key;
+      item.toggleAttribute("data-active", isMatch);
+      item.setAttribute("aria-pressed", isMatch ? "true" : "false");
+    }
+  };
 
-    if (stageEl) {
+  const showView = (nextMode: Mode) => {
+    mode = nextMode;
+    for (const [name, el] of Object.entries(views)) {
+      if (!el) continue;
+      const isActive = name === nextMode;
+      el.hidden = !isActive;
+      if (isActive) {
+        // Retrigger subtle entrance transition
+        el.classList.remove("is-entering");
+        void el.offsetWidth;
+        el.classList.add("is-entering");
+      }
+    }
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  };
+
+  const renderProject = (idx: number, updateUrl = true) => {
+    if (projects.length === 0) return;
+    activeProjectIndex = (idx + projects.length) % projects.length;
+    const project = projects[activeProjectIndex];
+    if (!project) return;
+
+    if (nameEl) nameEl.textContent = project.name;
+    if (titleEl) titleEl.textContent = project.name;
+    if (aboutEl) aboutEl.textContent = project.about;
+    if (categoryEl) categoryEl.textContent = project.category;
+    if (langEl) langEl.textContent = project.lang;
+    if (detailsEl) detailsEl.textContent = project.details;
+
+    if (repoEl) {
+      repoEl.textContent = project.repository;
+      repoEl.href = project.repoUrl;
+    }
+
+    if (primaryEl) {
+      if (project.hasDocs && project.docsHref) {
+        primaryEl.textContent = "Documentation";
+        primaryEl.href = project.docsHref;
+        primaryEl.removeAttribute("target");
+        primaryEl.removeAttribute("rel");
+      } else {
+        primaryEl.textContent = "GitHub";
+        primaryEl.href = project.repoUrl;
+        primaryEl.setAttribute("target", "_blank");
+        primaryEl.setAttribute("rel", "noreferrer");
+      }
+    }
+
+    if (docsBtn) {
+      if (project.hasDocs && project.docsHref) {
+        docsBtn.href = project.docsHref;
+        docsBtn.hidden = false;
+      } else {
+        docsBtn.hidden = true;
+      }
+    }
+
+    if (githubBtn) {
+      githubBtn.href = project.repoUrl;
+    }
+
+    if (chipsEl) {
+      chipsEl.textContent = project.chips.join(" · ");
+    }
+
+    if (visualEl) {
+      visualEl.style.setProperty("--tile-bg", project.tint);
       const template = document.querySelector<HTMLTemplateElement>(
         `template[data-project-template="${CSS.escape(project.id)}"]`,
       );
       if (template) {
-        stageEl.replaceChildren(template.content.cloneNode(true));
+        visualEl.replaceChildren(template.content.cloneNode(true));
       } else {
-        stageEl.replaceChildren();
+        visualEl.replaceChildren();
       }
     }
+
+    // Highlight matching item in sidebar if it's a featured project, otherwise highlight index
+    const hasSidebarRow = Boolean(
+      narrative.querySelector(`[data-nav-item="${CSS.escape(project.id)}"]`),
+    );
+    syncSidebar(hasSidebarRow ? project.id : "index");
+    showView("project");
+    if (updateUrl) setHash(project.id);
   };
 
-  const openProjectById = (id: string) => {
+  const openGallery = (updateUrl = true) => {
+    syncSidebar(null);
+    showView("gallery");
+    if (updateUrl) setHash(null);
+  };
+
+  const openAbout = (updateUrl = true) => {
+    if (mode === "about" && updateUrl) {
+      openGallery(true);
+      return;
+    }
+    syncSidebar("about");
+    showView("about");
+    if (updateUrl) setHash("about");
+  };
+
+  const openIndex = (updateUrl = true) => {
+    if (mode === "index" && updateUrl) {
+      openGallery(true);
+      return;
+    }
+    syncSidebar("index");
+    showView("index");
+    if (updateUrl) setHash("index");
+  };
+
+  const openProjectById = (id: string, toggleIfSame = false, updateUrl = true) => {
     const idx = projects.findIndex((item) => item.id === id);
     if (idx === -1) return;
-    renderProject(idx);
-    if (!detailDialog.open) {
-      detailDialog.showModal();
+    if (toggleIfSame && mode === "project" && activeProjectIndex === idx) {
+      openGallery(true);
+      return;
     }
+    renderProject(idx, updateUrl);
   };
 
-  const expandButtons = document.querySelectorAll<HTMLButtonElement>("[data-expand-project]");
-  for (const button of expandButtons) {
-    button.addEventListener("click", (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      const id = button.dataset.expandProject;
-      if (id) openProjectById(id);
+  // Bind triggers
+  const projectTriggers = portfolio.querySelectorAll<HTMLElement>("[data-open-project]");
+  for (const trigger of projectTriggers) {
+    trigger.addEventListener("click", () => {
+      const id = trigger.dataset.openProject;
+      if (!id) return;
+      const fromSidebar = trigger.hasAttribute("data-nav-item");
+      openProjectById(id, fromSidebar, true);
     });
   }
 
-  prevBtn?.addEventListener("click", () => renderProject(activeIndex - 1));
-  nextBtn?.addEventListener("click", () => renderProject(activeIndex + 1));
-  closeBtn?.addEventListener("click", () => {
-    if (detailDialog.open) detailDialog.close();
-  });
+  const aboutTriggers = portfolio.querySelectorAll<HTMLElement>("[data-open-about]");
+  for (const trigger of aboutTriggers) {
+    trigger.addEventListener("click", () => openAbout(true));
+  }
 
-  detailDialog.addEventListener("click", (event) => {
-    if (event.target === detailDialog) {
-      detailDialog.close();
-    }
-  });
+  const indexTriggers = portfolio.querySelectorAll<HTMLElement>("[data-open-index]");
+  for (const trigger of indexTriggers) {
+    trigger.addEventListener("click", () => openIndex(true));
+  }
 
+  const closeTriggers = portfolio.querySelectorAll<HTMLElement>("[data-close-sheet]");
+  for (const trigger of closeTriggers) {
+    trigger.addEventListener("click", () => openGallery(true));
+  }
+
+  prevBtn?.addEventListener("click", () => renderProject(activeProjectIndex - 1, true));
+  nextBtn?.addEventListener("click", () => renderProject(activeProjectIndex + 1, true));
+
+  // Keyboard navigation
   window.addEventListener("keydown", (event) => {
-    if (!detailDialog.open) return;
-    if (event.key === "ArrowLeft") {
+    if (mode === "gallery") return;
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key === "Escape") {
       event.preventDefault();
-      renderProject(activeIndex - 1);
-    } else if (event.key === "ArrowRight") {
+      openGallery(true);
+    } else if (mode === "project" && event.key === "ArrowLeft") {
       event.preventDefault();
-      renderProject(activeIndex + 1);
+      renderProject(activeProjectIndex - 1, true);
+    } else if (mode === "project" && event.key === "ArrowRight") {
+      event.preventDefault();
+      renderProject(activeProjectIndex + 1, true);
     }
   });
+
+  // Inline Index filters
+  const filterButtons = portfolio.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const indexRows = portfolio.querySelectorAll<HTMLElement>("[data-index-row]");
+
+  for (const button of filterButtons) {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter ?? "all";
+      for (const btn of filterButtons) {
+        btn.setAttribute("aria-pressed", btn === button ? "true" : "false");
+      }
+      for (const row of indexRows) {
+        const matches =
+          filter === "all" ||
+          (filter === "docs" ? row.dataset.kind === "docs" : row.dataset.lang === filter);
+        row.hidden = !matches;
+      }
+    });
+  }
+
+  // Initial route from URL hash
+  const syncFromHash = () => {
+    const raw = window.location.hash.replace(/^#/, "").trim();
+    if (!raw) {
+      if (mode !== "gallery") openGallery(false);
+      return;
+    }
+    if (raw === "about") {
+      openAbout(false);
+      return;
+    }
+    if (raw === "index") {
+      openIndex(false);
+      return;
+    }
+    const idx = projects.findIndex((p) => p.id === raw);
+    if (idx !== -1) {
+      renderProject(idx, false);
+    } else if (mode !== "gallery") {
+      openGallery(false);
+    }
+  };
+
+  syncFromHash();
+  window.addEventListener("hashchange", syncFromHash);
 }

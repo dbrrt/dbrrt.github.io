@@ -6,5 +6,10 @@ export default defineConfig({
   base: "/",
   trailingSlash: "always",
   devToolbar: { enabled: false },
+  markdown: {
+    shikiConfig: {
+      theme: "min-light",
+    },
+  },
   integrations: [sitemap()],
 });

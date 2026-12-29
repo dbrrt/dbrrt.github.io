@@ -9,7 +9,7 @@ const { id } = Astro.props;
 {
   id === "bolt" ? (
     <svg class="project-art" viewBox="0 0 680 300" fill="none" aria-hidden="true">
-      <g stroke="currentColor" stroke-opacity="0.24" stroke-width="1">
+      <g stroke="currentColor" stroke-opacity="0.22" stroke-width="1">
         <path d="M148 64 C236 64, 256 138, 340 144" />
         <path d="M148 122 C236 122, 260 146, 340 148" />
         <path d="M148 178 C236 178, 260 154, 340 152" />
@@ -17,31 +17,31 @@ const { id } = Astro.props;
         <line x1="476" y1="150" x2="544" y2="150" />
       </g>
 
-      <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">
-        <rect x="44" y="46" width="104" height="36" rx="4" fill="#101012" stroke="currentColor" stroke-opacity="0.22" />
+      <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="400">
+        <rect x="44" y="46" width="104" height="36" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.18" />
         <text x="96" y="68" text-anchor="middle" fill="currentColor" fill-opacity="0.72">HTTP/1.1</text>
 
-        <rect x="44" y="104" width="104" height="36" rx="4" fill="#101012" stroke="currentColor" stroke-opacity="0.22" />
+        <rect x="44" y="104" width="104" height="36" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.18" />
         <text x="96" y="126" text-anchor="middle" fill="currentColor" fill-opacity="0.72">HTTP/2</text>
 
-        <rect x="44" y="160" width="104" height="36" rx="4" fill="#101012" stroke="currentColor" stroke-opacity="0.22" />
+        <rect x="44" y="160" width="104" height="36" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.18" />
         <text x="96" y="182" text-anchor="middle" fill="currentColor" fill-opacity="0.72">HTTP/3</text>
 
-        <rect x="44" y="218" width="104" height="36" rx="4" fill="#101012" stroke="currentColor" stroke-opacity="0.22" />
+        <rect x="44" y="218" width="104" height="36" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.18" />
         <text x="96" y="240" text-anchor="middle" fill="currentColor" fill-opacity="0.72">gRPC</text>
       </g>
 
       <g>
-        <rect x="340" y="102" width="136" height="96" rx="6" fill="#131316" stroke="currentColor" stroke-opacity="0.48" stroke-width="1.15" />
-        <line x1="340" y1="130" x2="476" y2="130" stroke="currentColor" stroke-opacity="0.14" />
-        <text x="408" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.5">TRANSPORT</text>
-        <text x="408" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="currentColor">handler()</text>
-        <text x="408" y="177" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.48">req · resp</text>
+        <rect x="340" y="102" width="136" height="96" fill="var(--art-fill-strong)" stroke="currentColor" stroke-opacity="0.38" stroke-width="1" />
+        <line x1="340" y1="130" x2="476" y2="130" stroke="currentColor" stroke-opacity="0.12" />
+        <text x="408" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.48">TRANSPORT</text>
+        <text x="408" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="500" fill="currentColor">handler()</text>
+        <text x="408" y="177" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.46">req · resp</text>
       </g>
 
       <g>
-        <rect x="544" y="124" width="92" height="52" rx="4" fill="#101012" stroke="currentColor" stroke-opacity="0.24" />
-        <text x="590" y="147" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="currentColor" fill-opacity="0.88">200 OK</text>
+        <rect x="544" y="124" width="92" height="52" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.22" />
+        <text x="590" y="147" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="500" fill="currentColor" fill-opacity="0.86">200 OK</text>
         <text x="590" y="163" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.45">ZIG</text>
       </g>
     </svg>
@@ -57,37 +57,37 @@ const { id } = Astro.props;
       </g>
 
       <g font-family="JetBrains Mono, monospace" font-size="10">
-        <rect x="44" y="59" width="68" height="30" rx="4" fill="#101012" stroke="currentColor" stroke-opacity="0.22" />
+        <rect x="44" y="59" width="68" height="30" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.18" />
         <text x="78" y="78" text-anchor="middle" fill="currentColor" fill-opacity="0.68">embed</text>
 
-        <rect x="44" y="110" width="68" height="30" rx="4" fill="#101012" stroke="currentColor" stroke-opacity="0.34" />
+        <rect x="44" y="110" width="68" height="30" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.3" />
         <text x="78" y="129" text-anchor="middle" fill="currentColor" fill-opacity="0.86">kv[]</text>
 
-        <rect x="44" y="161" width="68" height="30" rx="4" fill="#101012" stroke="currentColor" stroke-opacity="0.22" />
+        <rect x="44" y="161" width="68" height="30" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.18" />
         <text x="78" y="180" text-anchor="middle" fill="currentColor" fill-opacity="0.68">rope</text>
       </g>
 
-      <rect x="210" y="64" width="96" height="122" rx="5" fill="#131316" stroke="currentColor" stroke-opacity="0.44" />
-      <text x="258" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.52">MATMUL</text>
-      <text x="258" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="currentColor">SIMD</text>
-      <line x1="224" y1="136" x2="292" y2="136" stroke="currentColor" stroke-opacity="0.14" />
-      <text x="258" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.56">Q4 · Q8</text>
+      <rect x="210" y="64" width="96" height="122" fill="var(--art-fill-strong)" stroke="currentColor" stroke-opacity="0.36" />
+      <text x="258" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.48">MATMUL</text>
+      <text x="258" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="500" fill="currentColor">SIMD</text>
+      <line x1="224" y1="136" x2="292" y2="136" stroke="currentColor" stroke-opacity="0.12" />
+      <text x="258" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.54">Q4 · Q8</text>
       <text x="258" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.4">GGUF</text>
 
-      <rect x="386" y="100" width="90" height="50" rx="4" fill="#101012" stroke="currentColor" stroke-opacity="0.28" />
-      <text x="431" y="122" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="currentColor" fill-opacity="0.88">tok / s</text>
+      <rect x="386" y="100" width="90" height="50" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.24" />
+      <text x="431" y="122" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="500" fill="currentColor" fill-opacity="0.86">tok / s</text>
       <text x="431" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.45">STREAM</text>
     </svg>
   ) : id === "agent-tui" ? (
     <svg class="project-art" viewBox="0 0 520 250" fill="none" aria-hidden="true">
-      <rect x="64" y="40" width="392" height="170" rx="5" fill="#101012" stroke="currentColor" stroke-opacity="0.32" />
-      <line x1="64" y1="70" x2="456" y2="70" stroke="currentColor" stroke-opacity="0.14" />
-      <line x1="172" y1="70" x2="172" y2="210" stroke="currentColor" stroke-opacity="0.14" />
-      <text x="80" y="59" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.56">agent-tui · 3.2 MB</text>
+      <rect x="64" y="40" width="392" height="170" fill="var(--art-fill-strong)" stroke="currentColor" stroke-opacity="0.24" />
+      <line x1="64" y1="70" x2="456" y2="70" stroke="currentColor" stroke-opacity="0.12" />
+      <line x1="172" y1="70" x2="172" y2="210" stroke="currentColor" stroke-opacity="0.12" />
+      <text x="80" y="59" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.52">agent-tui · 3.2 MB</text>
 
       <g font-family="JetBrains Mono, monospace" font-size="9.5">
-        <rect x="76" y="84" width="84" height="22" rx="3" fill="currentColor" fill-opacity="0.08" />
-        <text x="84" y="99" fill="currentColor" fill-opacity="0.9">local</text>
+        <rect x="76" y="84" width="84" height="22" fill="currentColor" fill-opacity="0.06" />
+        <text x="84" y="99" fill="currentColor" fill-opacity="0.88">local</text>
         <text x="84" y="124" fill="currentColor" fill-opacity="0.42">remote</text>
         <text x="84" y="146" fill="currentColor" fill-opacity="0.42">eval</text>
         <text x="84" y="192" fill="currentColor" fill-opacity="0.35">60 fps</text>
@@ -95,124 +95,124 @@ const { id } = Astro.props;
 
       <g font-family="JetBrains Mono, monospace" font-size="10">
         <text x="190" y="99" fill="currentColor" fill-opacity="0.88">› plan</text>
-        <text x="236" y="99" fill="currentColor" fill-opacity="0.56">inspect &amp; test</text>
+        <text x="236" y="99" fill="currentColor" fill-opacity="0.54">inspect &amp; test</text>
         <text x="190" y="124" fill="currentColor" fill-opacity="0.72">› tool</text>
         <text x="236" y="124" fill="currentColor" fill-opacity="0.46">read_file(build.zig)</text>
-        <line x1="190" y1="142" x2="434" y2="142" stroke="currentColor" stroke-opacity="0.12" />
+        <line x1="190" y1="142" x2="434" y2="142" stroke="currentColor" stroke-opacity="0.1" />
         <text x="190" y="164" fill="currentColor" fill-opacity="0.88">✓ ok</text>
-        <text x="236" y="164" fill="currentColor" fill-opacity="0.52">42 ms</text>
-        <rect x="190" y="180" width="7" height="12" fill="currentColor" fill-opacity="0.7" />
+        <text x="236" y="164" fill="currentColor" fill-opacity="0.5">42 ms</text>
+        <rect x="190" y="180" width="7" height="12" fill="currentColor" fill-opacity="0.6" />
       </g>
     </svg>
   ) : id === "webstudio" ? (
     <svg class="project-art" viewBox="0 0 520 250" fill="none" aria-hidden="true">
-      <rect x="74" y="40" width="248" height="170" rx="5" fill="#101012" stroke="currentColor" stroke-opacity="0.32" />
-      <path d="M98 162 C146 68, 214 190, 298 92" stroke="currentColor" stroke-opacity="0.82" stroke-width="1.6" fill="none" />
-      <line x1="146" y1="68" x2="98" y2="162" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="3 4" />
-      <line x1="214" y1="190" x2="298" y2="92" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="3 4" />
-      <circle cx="98" cy="162" r="4.5" fill="#101012" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.5" />
-      <circle cx="298" cy="92" r="4.5" fill="#101012" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.5" />
-      <circle cx="146" cy="68" r="3" fill="currentColor" fill-opacity="0.55" />
-      <circle cx="214" cy="190" r="3" fill="currentColor" fill-opacity="0.55" />
+      <rect x="74" y="40" width="248" height="170" fill="var(--art-fill-strong)" stroke="currentColor" stroke-opacity="0.24" />
+      <path d="M98 162 C146 68, 214 190, 298 92" stroke="currentColor" stroke-opacity="0.82" stroke-width="1.4" fill="none" />
+      <line x1="146" y1="68" x2="98" y2="162" stroke="currentColor" stroke-opacity="0.26" stroke-dasharray="3 4" />
+      <line x1="214" y1="190" x2="298" y2="92" stroke="currentColor" stroke-opacity="0.26" stroke-dasharray="3 4" />
+      <circle cx="98" cy="162" r="4" fill="var(--art-fill-strong)" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.4" />
+      <circle cx="298" cy="92" r="4" fill="var(--art-fill-strong)" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.4" />
+      <circle cx="146" cy="68" r="2.75" fill="currentColor" fill-opacity="0.55" />
+      <circle cx="214" cy="190" r="2.75" fill="currentColor" fill-opacity="0.55" />
 
       <g font-family="JetBrains Mono, monospace" font-size="9.5">
-        <rect x="342" y="50" width="112" height="36" rx="4" fill="#131316" stroke="currentColor" stroke-opacity="0.36" />
+        <rect x="342" y="50" width="112" height="36" fill="var(--art-fill-strong)" stroke="currentColor" stroke-opacity="0.3" />
         <text x="358" y="72" fill="currentColor" fill-opacity="0.88">01 · Vector</text>
 
-        <rect x="342" y="102" width="112" height="36" rx="4" fill="#101012" stroke="currentColor" stroke-opacity="0.2" />
+        <rect x="342" y="102" width="112" height="36" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.18" />
         <text x="358" y="124" fill="currentColor" fill-opacity="0.62">02 · Shader</text>
 
-        <rect x="342" y="154" width="112" height="36" rx="4" fill="#101012" stroke="currentColor" stroke-opacity="0.2" />
+        <rect x="342" y="154" width="112" height="36" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.18" />
         <text x="358" y="176" fill="currentColor" fill-opacity="0.48">03 · RGBA32</text>
       </g>
     </svg>
   ) : id === "zorm" ? (
     <svg class="project-art" viewBox="0 0 520 250" fill="none" aria-hidden="true">
-      <g stroke="currentColor" stroke-opacity="0.24" stroke-width="1" fill="none">
+      <g stroke="currentColor" stroke-opacity="0.22" stroke-width="1" fill="none">
         <path d="M236 108 C288 108, 294 60, 346 60" />
         <path d="M236 125 L346 125" />
         <path d="M236 142 C288 142, 294 190, 346 190" />
       </g>
 
-      <rect x="44" y="58" width="192" height="134" rx="5" fill="#131316" stroke="currentColor" stroke-opacity="0.42" />
-      <line x1="44" y1="88" x2="236" y2="88" stroke="currentColor" stroke-opacity="0.14" />
-      <text x="60" y="77" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="currentColor">Schema.User</text>
+      <rect x="44" y="58" width="192" height="134" fill="var(--art-fill-strong)" stroke="currentColor" stroke-opacity="0.32" />
+      <line x1="44" y1="88" x2="236" y2="88" stroke="currentColor" stroke-opacity="0.12" />
+      <text x="60" y="77" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="500" fill="currentColor">Schema.User</text>
 
       <g font-family="JetBrains Mono, monospace" font-size="10">
-        <text x="60" y="112" fill="currentColor" fill-opacity="0.56">id</text>
+        <text x="60" y="112" fill="currentColor" fill-opacity="0.52">id</text>
         <text x="164" y="112" fill="currentColor" fill-opacity="0.86">u64</text>
         <line x1="58" y1="123" x2="222" y2="123" stroke="currentColor" stroke-opacity="0.08" />
-        <text x="60" y="142" fill="currentColor" fill-opacity="0.56">handle</text>
+        <text x="60" y="142" fill="currentColor" fill-opacity="0.52">handle</text>
         <text x="164" y="142" fill="currentColor" fill-opacity="0.86">[]const u8</text>
         <line x1="58" y1="153" x2="222" y2="153" stroke="currentColor" stroke-opacity="0.08" />
-        <text x="60" y="172" fill="currentColor" fill-opacity="0.56">active</text>
+        <text x="60" y="172" fill="currentColor" fill-opacity="0.52">active</text>
         <text x="164" y="172" fill="currentColor" fill-opacity="0.86">bool</text>
       </g>
 
-      <g font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="500">
-        <rect x="346" y="42" width="130" height="36" rx="4" fill="#101012" stroke="currentColor" stroke-opacity="0.24" />
+      <g font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="400">
+        <rect x="346" y="42" width="130" height="36" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.2" />
         <text x="411" y="64" text-anchor="middle" fill="currentColor" fill-opacity="0.78">PostgreSQL</text>
 
-        <rect x="346" y="107" width="130" height="36" rx="4" fill="#101012" stroke="currentColor" stroke-opacity="0.24" />
+        <rect x="346" y="107" width="130" height="36" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.2" />
         <text x="411" y="129" text-anchor="middle" fill="currentColor" fill-opacity="0.78">SQLite</text>
 
-        <rect x="346" y="172" width="130" height="36" rx="4" fill="#101012" stroke="currentColor" stroke-opacity="0.24" />
+        <rect x="346" y="172" width="130" height="36" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.2" />
         <text x="411" y="194" text-anchor="middle" fill="currentColor" fill-opacity="0.78">MySQL</text>
       </g>
     </svg>
   ) : id === "graphql-zig-server" ? (
     <svg class="project-art" viewBox="0 0 520 250" fill="none" aria-hidden="true">
-      <rect x="40" y="60" width="164" height="130" rx="5" fill="#101012" stroke="currentColor" stroke-opacity="0.26" />
+      <rect x="40" y="60" width="164" height="130" fill="var(--art-fill-strong)" stroke="currentColor" stroke-opacity="0.22" />
       <g font-family="JetBrains Mono, monospace" font-size="10.5">
-        <text x="56" y="88" fill="currentColor" fill-opacity="0.9">query</text>
-        <text x="95" y="88" fill="currentColor" fill-opacity="0.45">{"{"}</text>
-        <text x="68" y="110" fill="currentColor" fill-opacity="0.76">service</text>
-        <text x="118" y="110" fill="currentColor" fill-opacity="0.45">{"{"}</text>
-        <text x="82" y="132" fill="currentColor" fill-opacity="0.62">id</text>
-        <text x="82" y="152" fill="currentColor" fill-opacity="0.62">status</text>
-        <text x="68" y="172" fill="currentColor" fill-opacity="0.45">{"}"}</text>
-        <text x="56" y="182" fill="currentColor" fill-opacity="0.35">{"}"}</text>
+        <text x="56" y="88" fill="currentColor" fill-opacity="0.88">query</text>
+        <text x="95" y="88" fill="currentColor" fill-opacity="0.44">{"{"}</text>
+        <text x="68" y="110" fill="currentColor" fill-opacity="0.74">service</text>
+        <text x="118" y="110" fill="currentColor" fill-opacity="0.44">{"{"}</text>
+        <text x="82" y="132" fill="currentColor" fill-opacity="0.6">id</text>
+        <text x="82" y="152" fill="currentColor" fill-opacity="0.6">status</text>
+        <text x="68" y="172" fill="currentColor" fill-opacity="0.44">{"}"}</text>
+        <text x="56" y="182" fill="currentColor" fill-opacity="0.34">{"}"}</text>
       </g>
 
-      <g stroke="currentColor" stroke-opacity="0.28" stroke-width="1">
+      <g stroke="currentColor" stroke-opacity="0.24" stroke-width="1">
         <line x1="204" y1="125" x2="282" y2="125" />
-        <polygon points="350,50 416,88 416,162 350,200 284,162 284,88" fill="#121215" />
-        <line x1="350" y1="50" x2="416" y2="162" stroke-opacity="0.16" />
-        <line x1="350" y1="50" x2="284" y2="162" stroke-opacity="0.16" />
-        <line x1="284" y1="162" x2="416" y2="162" stroke-opacity="0.16" />
+        <polygon points="350,50 416,88 416,162 350,200 284,162 284,88" fill="var(--art-fill)" />
+        <line x1="350" y1="50" x2="416" y2="162" stroke-opacity="0.14" />
+        <line x1="350" y1="50" x2="284" y2="162" stroke-opacity="0.14" />
+        <line x1="284" y1="162" x2="416" y2="162" stroke-opacity="0.14" />
       </g>
 
       <g>
-        <circle cx="350" cy="50" r="4" fill="#101012" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.4" />
-        <circle cx="416" cy="88" r="4" fill="#101012" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.4" />
-        <circle cx="416" cy="162" r="4" fill="#101012" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.4" />
-        <circle cx="350" cy="200" r="4" fill="#101012" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.4" />
-        <circle cx="284" cy="162" r="4" fill="#101012" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.4" />
-        <circle cx="284" cy="88" r="4" fill="#101012" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.4" />
-        <circle cx="350" cy="125" r="22" fill="#141417" stroke="currentColor" stroke-opacity="0.45" />
-        <text x="350" y="129" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="currentColor">AST</text>
+        <circle cx="350" cy="50" r="3.5" fill="var(--art-fill-strong)" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.25" />
+        <circle cx="416" cy="88" r="3.5" fill="var(--art-fill-strong)" stroke="currentColor" stroke-opacity="0.48" stroke-width="1.25" />
+        <circle cx="416" cy="162" r="3.5" fill="var(--art-fill-strong)" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.25" />
+        <circle cx="350" cy="200" r="3.5" fill="var(--art-fill-strong)" stroke="currentColor" stroke-opacity="0.48" stroke-width="1.25" />
+        <circle cx="284" cy="162" r="3.5" fill="var(--art-fill-strong)" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.25" />
+        <circle cx="284" cy="88" r="3.5" fill="var(--art-fill-strong)" stroke="currentColor" stroke-opacity="0.48" stroke-width="1.25" />
+        <circle cx="350" cy="125" r="22" fill="var(--art-fill-strong)" stroke="currentColor" stroke-opacity="0.38" />
+        <text x="350" y="129" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="500" fill="currentColor">AST</text>
       </g>
     </svg>
   ) : id === "ultra-z64" ? (
     <svg class="project-art" viewBox="0 0 520 250" fill="none" aria-hidden="true">
-      <g stroke-width="1.15">
-        <polygon points="260,44 332,84 260,124 188,84" fill="#141417" stroke="currentColor" stroke-opacity="0.55" />
-        <polygon points="188,84 260,124 260,206 188,166" fill="#101012" stroke="currentColor" stroke-opacity="0.34" />
-        <polygon points="332,84 260,124 260,206 332,166" fill="#0d0d0f" stroke="currentColor" stroke-opacity="0.26" />
-        <polygon points="260,64 304,88 260,112 216,88" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="3 4" />
+      <g stroke-width="1">
+        <polygon points="260,44 332,84 260,124 188,84" fill="var(--art-fill-strong)" stroke="currentColor" stroke-opacity="0.42" />
+        <polygon points="188,84 260,124 260,206 188,166" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.28" />
+        <polygon points="332,84 260,124 260,206 332,166" fill="var(--art-fill-dim)" stroke="currentColor" stroke-opacity="0.22" />
+        <polygon points="260,64 304,88 260,112 216,88" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="3 4" />
       </g>
 
       <g font-family="JetBrains Mono, monospace" font-size="9.5">
-        <rect x="44" y="70" width="94" height="30" rx="4" fill="#101012" stroke="currentColor" stroke-opacity="0.24" />
+        <rect x="44" y="70" width="94" height="30" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.2" />
         <text x="91" y="89" text-anchor="middle" fill="currentColor" fill-opacity="0.76">R4300i</text>
 
-        <rect x="44" y="148" width="94" height="30" rx="4" fill="#101012" stroke="currentColor" stroke-opacity="0.24" />
+        <rect x="44" y="148" width="94" height="30" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.2" />
         <text x="91" y="167" text-anchor="middle" fill="currentColor" fill-opacity="0.64">RSP · RDP</text>
 
-        <rect x="382" y="70" width="94" height="30" rx="4" fill="#101012" stroke="currentColor" stroke-opacity="0.24" />
+        <rect x="382" y="70" width="94" height="30" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.2" />
         <text x="429" y="89" text-anchor="middle" fill="currentColor" fill-opacity="0.76">64-BIT</text>
 
-        <rect x="382" y="148" width="94" height="30" rx="4" fill="#101012" stroke="currentColor" stroke-opacity="0.24" />
+        <rect x="382" y="148" width="94" height="30" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.2" />
         <text x="429" y="167" text-anchor="middle" fill="currentColor" fill-opacity="0.64">ZIG VM</text>
       </g>
 
@@ -225,28 +225,29 @@ const { id } = Astro.props;
     </svg>
   ) : id === "seki" ? (
     <svg class="project-art" viewBox="0 0 520 250" fill="none" aria-hidden="true">
-      <line x1="136" y1="125" x2="384" y2="125" stroke="currentColor" stroke-opacity="0.24" stroke-width="1.2" />
+      <line x1="136" y1="125" x2="384" y2="125" stroke="currentColor" stroke-opacity="0.2" stroke-width="1" />
 
-      <rect x="40" y="92" width="96" height="66" rx="4" fill="#101012" stroke="currentColor" stroke-opacity="0.22" />
-      <text x="88" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.68">unknown</text>
+      <rect x="40" y="92" width="96" height="66" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.18" />
+      <text x="88" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity="0.66">unknown</text>
       <text x="88" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.4">INPUT</text>
 
-      <rect x="194" y="74" width="132" height="102" rx="5" fill="#131316" stroke="currentColor" stroke-opacity="0.46" />
-      <circle cx="260" cy="108" r="14" fill="none" stroke="currentColor" stroke-opacity="0.45" />
-      <path d="M254 108 L258 112 L267 103" stroke="currentColor" stroke-opacity="0.9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-      <text x="260" y="144" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="currentColor">s.parse()</text>
+      <rect x="194" y="74" width="132" height="102" fill="var(--art-fill-strong)" stroke="currentColor" stroke-opacity="0.36" />
+      <circle cx="260" cy="108" r="14" fill="none" stroke="currentColor" stroke-opacity="0.38" />
+      <path d="M254 108 L258 112 L267 103" stroke="currentColor" stroke-opacity="0.86" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="260" y="144" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="500" fill="currentColor">s.parse()</text>
       <text x="260" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.46">SCHEMA</text>
 
-      <rect x="384" y="92" width="96" height="66" rx="4" fill="#101012" stroke="currentColor" stroke-opacity="0.34" />
-      <text x="432" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="currentColor" fill-opacity="0.9">Valid&lt;T&gt;</text>
-      <text x="432" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.45">TYPED</text>
+      <rect x="384" y="92" width="96" height="66" fill="var(--art-fill)" stroke="currentColor" stroke-opacity="0.28" />
+      <text x="432" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="500" fill="currentColor" fill-opacity="0.88">Valid&lt;T&gt;</text>
+      <text x="432" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity="0.44">TYPED</text>
     </svg>
   ) : (
     <svg class="project-art" viewBox="0 0 520 250" fill="none" aria-hidden="true">
-      <rect x="148" y="64" width="224" height="122" rx="5" fill="#101012" stroke="currentColor" stroke-opacity="0.26" />
-      <line x1="148" y1="96" x2="372" y2="96" stroke="currentColor" stroke-opacity="0.12" />
-      <circle cx="260" cy="140" r="24" stroke="currentColor" stroke-opacity="0.3" />
-      <circle cx="260" cy="140" r="4" fill="currentColor" fill-opacity="0.65" />
+      <rect x="148" y="64" width="224" height="122" fill="var(--art-fill-strong)" stroke="currentColor" stroke-opacity="0.22" />
+      <line x1="148" y1="96" x2="372" y2="96" stroke="currentColor" stroke-opacity="0.1" />
+      <text x="164" y="84" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.48">{id}</text>
+      <circle cx="260" cy="140" r="22" stroke="currentColor" stroke-opacity="0.24" />
+      <circle cx="260" cy="140" r="3" fill="currentColor" fill-opacity="0.58" />
     </svg>
   )
 }
