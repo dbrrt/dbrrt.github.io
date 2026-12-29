@@ -94,7 +94,7 @@ const nav = sections.map((section) => ({ href: section.href, label: section.labe
 ---
 
 <Page
-  title={entry.data.title}
+  title={`${entry.data.title} — ${project}`}
   description={entry.data.description}
   path={here.replace(root, "")}
   brand={project}
@@ -104,21 +104,27 @@ const nav = sections.map((section) => ({ href: section.href, label: section.labe
   blurb={entry.data.description}
   start={nav}
 >
-  <section slot="hero" class="hero">
-    <div class="wrap hero-copy">
-      <h1>{entry.data.title}</h1>
-      <p class="lede">{entry.data.description}</p>
+  <section slot="hero" class="doc-hero">
+    <div class="wrap">
+      <div class="doc-hero-inner">
+        <p class="eyebrow">{project} / Documentation</p>
+        <h1 class="doc-title">{entry.data.title}</h1>
+        <p class="lede">{entry.data.description}</p>
+      </div>
     </div>
   </section>
-  <section class="section">
+
+  <section class="section doc-section">
     <div class="wrap doc">
       <nav class="doc-rail" aria-label="Documentation">
-        <a href={home} aria-current={here === home ? "page" : undefined}>Overview</a>
+        <a class="doc-overview" href={home} aria-current={here === home ? "page" : undefined}>
+          Overview
+        </a>
         <DocNav nodes={sections} />
       </nav>
-      <div class="prose">
+      <article class="prose">
         <Content />
-      </div>
+      </article>
     </div>
   </section>
 </Page>
