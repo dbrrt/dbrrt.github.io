@@ -160,8 +160,7 @@ const projects = repos.flatMap((repo, index) => {
       chips: meta?.chips ?? [],
       details: meta?.details ?? about,
       tint: meta?.tint ?? "#f6f6f5",
-      href: hasDocs ? `${root}${repo.id}/` : `https://github.com/${repo.repository}`,
-      docsHref: hasDocs ? `${root}${repo.id}/` : null,
+      href: `${root}${repo.id}/`,
       repoUrl: `https://github.com/${repo.repository}`,
       repository: repo.repository,
       hasDocs,
@@ -174,10 +173,7 @@ const projects = repos.flatMap((repo, index) => {
 const selectedProjects = projects.slice(0, 8);
 const archiveProjects = projects.slice(8);
 
-const nav = [
-  { href: "#index", label: "Index" },
-  { href: "#about", label: "About" },
-];
+const nav: { href: string; label: string }[] = [];
 ---
 
 <Page
@@ -196,45 +192,55 @@ const nav = [
     <!-- Left Column: Quiet Sticky Narrative Navigation -->
     <aside class="portfolio-left" aria-label={site.name}>
       <div class="narrative" data-narrative>
-        <div class="narrative-body">
-          <h1 class="narrative-line">
-            I’m <button
+        <div class="narrative-head">
+          <div class="narrative-avatar-wrap">
+            <button
               type="button"
-              class="dotted-link"
-              data-open-about
-              data-nav-item="about"
-              aria-pressed="false"
-            >{site.name}</button>, working on platforms, DevOps, the web, and security.
-          </h1>
-
-          <div class="narrative-block">
-            <p class="narrative-line">Selected systems:</p>
-            <ul class="narrative-list" role="list">
-              {selectedProjects.map((project) => (
-                <li data-nav-row={project.id}>
-                  <button
-                    type="button"
-                    class="dotted-link"
-                    data-open-project={project.id}
-                    data-nav-item={project.id}
-                    aria-pressed="false"
-                  >
-                    {project.name}
-                  </button>
-                </li>
-              ))}
-            </ul>
+              class="narrative-avatar"
+              data-close-sheet
+              aria-label={`${site.name} — back to selected work`}
+            >
+              <img
+                src={`${root}avatar.jpg`}
+                alt={site.name}
+                width="48"
+                height="48"
+                decoding="async"
+              />
+            </button>
           </div>
 
+          <h1 class="narrative-line">
+            I’m <button type="button" class="narrative-name" data-close-sheet>{site.name}</button>,
+            working on platforms, DevOps, the web, and security at
+            <a class="dotted-link" href="https://www.unblu.com" target="_blank" rel="noreferrer">Unblu</a>.
+          </h1>
+
           <p class="narrative-line">
-            I also maintain an <button
-              type="button"
-              class="dotted-link"
-              data-open-index
-              data-nav-item="index"
-              aria-pressed="false"
-            >index</button> of all <span class="num">{projects.length}</span> projects in Zig and TypeScript.
+            M.Sc. &amp; B.Sc. in Computer Science, based in Switzerland. Outside of work, I build
+            minimal systems from scratch in Zig and TypeScript.
           </p>
+        </div>
+
+        <div class="narrative-projects">
+          <p class="narrative-line narrative-projects-label">
+            Projects <span class="num">({projects.length})</span>
+          </p>
+          <ul class="narrative-list" role="list">
+            {projects.map((project) => (
+              <li data-nav-row={project.id}>
+                <button
+                  type="button"
+                  class="dotted-link"
+                  data-open-project={project.id}
+                  data-nav-item={project.id}
+                  aria-pressed="false"
+                >
+                  {project.name}
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <footer class="narrative-foot">
@@ -278,9 +284,7 @@ const nav = [
           <section class="more-section" aria-label="More projects">
             <div class="more-head">
               <span>More projects</span>
-              <button type="button" class="dotted-link" data-open-index>
-                View all <span class="num">{projects.length}</span>
-              </button>
+              <span class="num">{archiveProjects.length}</span>
             </div>
             <ul class="index-list" role="list">
               {archiveProjects.map((project) => (
@@ -364,8 +368,8 @@ const nav = [
           </div>
 
           <div class="sheet-actions">
-            <a class="dotted-link sheet-action-primary" href="#" data-sheet-docs hidden>
-              Read documentation →
+            <a class="dotted-link sheet-action-primary" href="#" data-sheet-open>
+              Open project →
             </a>
             <a class="dotted-link" href="#" target="_blank" rel="noreferrer" data-sheet-github>
               View source on GitHub ↗
@@ -373,124 +377,6 @@ const nav = [
           </div>
         </div>
       </article>
-
-      <!-- Inline Sheet: About David Barrat -->
-      <article class="stage-view sheet" data-view="about" hidden aria-labelledby="sheet-about-title">
-        <header class="sheet-bar">
-          <div class="sheet-crumb">
-            <button type="button" class="sheet-back" data-close-sheet>
-              <span aria-hidden="true">←</span>
-              <span>Selected</span>
-            </button>
-            <span class="sheet-sep" aria-hidden="true">/</span>
-            <span class="sheet-current">{site.name}</span>
-          </div>
-        </header>
-
-        <div class="sheet-body sheet-about">
-          <div class="about-top">
-            <figure class="about-portrait">
-              <img
-                src={`${root}portrait.jpg`}
-                alt={site.name}
-                width="320"
-                height="400"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-
-            <div class="about-intro">
-              <h2 class="sheet-title" id="sheet-about-title">{site.name}</h2>
-              <p>
-                I work on platforms, DevOps, the web, and security at UBS in Switzerland.
-              </p>
-              <p>
-                Outside of work, I enjoy building small, focused systems from scratch in Zig and
-                TypeScript — protocol engines, local inference runtimes, terminal interfaces,
-                emulators, and developer tools with minimal dependencies.
-              </p>
-              <p class="about-links">
-                <a class="dotted-link" href={site.twitter} target="_blank" rel="noreferrer">X ({site.twitterHandle})</a>
-                <span aria-hidden="true">·</span>
-                <a class="dotted-link" href={site.github} target="_blank" rel="noreferrer">GitHub ({site.handle})</a>
-              </p>
-            </div>
-          </div>
-
-          <dl class="facts">
-            <div>
-              <dt>Work</dt>
-              <dd>UBS</dd>
-            </div>
-            <div>
-              <dt>Education</dt>
-              <dd>M.Sc. &amp; B.Sc. Computer Science</dd>
-            </div>
-            <div>
-              <dt>Location</dt>
-              <dd>Switzerland</dd>
-            </div>
-            <div>
-              <dt>Focus</dt>
-              <dd>Platforms, DevOps, Web &amp; Security</dd>
-            </div>
-          </dl>
-        </div>
-      </article>
-
-      <!-- Inline Sheet: Complete Index of All Projects -->
-      <section class="stage-view sheet" data-view="index" hidden aria-labelledby="sheet-index-title">
-        <header class="sheet-bar">
-          <div class="sheet-crumb">
-            <button type="button" class="sheet-back" data-close-sheet>
-              <span aria-hidden="true">←</span>
-              <span>Selected</span>
-            </button>
-            <span class="sheet-sep" aria-hidden="true">/</span>
-            <span class="sheet-current" id="sheet-index-title">Index</span>
-          </div>
-
-          <div class="index-filters" role="group" aria-label="Filter projects">
-            <button type="button" class="filter-link" data-filter="all" aria-pressed="true">
-              All <span class="num">({projects.length})</span>
-            </button>
-            <button type="button" class="filter-link" data-filter="zig" aria-pressed="false">
-              Zig
-            </button>
-            <button type="button" class="filter-link" data-filter="ts" aria-pressed="false">
-              TypeScript
-            </button>
-            <button type="button" class="filter-link" data-filter="docs" aria-pressed="false">
-              Docs
-            </button>
-          </div>
-        </header>
-
-        <div class="sheet-body">
-          <ul class="index-list index-list-full" role="list">
-            {projects.map((project) => (
-              <li
-                class="index-row"
-                data-index-row
-                data-lang={project.langKey}
-                data-kind={project.kind}
-              >
-                <button
-                  type="button"
-                  class="index-row-btn"
-                  data-open-project={project.id}
-                >
-                  <span class="index-num num">{project.index}</span>
-                  <span class="index-name">{project.name}</span>
-                  <span class="index-desc">{project.about}</span>
-                  <span class="index-lang num">{project.langShort}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
     </div>
   </section>
 
@@ -518,7 +404,6 @@ const nav = [
         chips: p.chips,
         tint: p.tint,
         href: p.href,
-        docsHref: p.docsHref,
         repoUrl: p.repoUrl,
         repository: p.repository,
         hasDocs: p.hasDocs,

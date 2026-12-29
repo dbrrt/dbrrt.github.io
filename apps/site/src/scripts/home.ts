@@ -9,7 +9,6 @@ interface ProjectItem {
   chips: string[];
   tint: string;
   href: string;
-  docsHref: string | null;
   repoUrl: string;
   repository: string;
   hasDocs: boolean;
@@ -42,8 +41,6 @@ if (portfolio && narrative && dataScript) {
   const views = {
     gallery: portfolio.querySelector<HTMLElement>('[data-view="gallery"]'),
     project: portfolio.querySelector<HTMLElement>('[data-view="project"]'),
-    about: portfolio.querySelector<HTMLElement>('[data-view="about"]'),
-    index: portfolio.querySelector<HTMLElement>('[data-view="index"]'),
   };
 
   const navItems = portfolio.querySelectorAll<HTMLElement>("[data-nav-item]");
@@ -57,26 +54,26 @@ if (portfolio && narrative && dataScript) {
   const primaryEl = portfolio.querySelector<HTMLAnchorElement>("[data-sheet-primary]");
   const detailsEl = portfolio.querySelector<HTMLElement>("[data-sheet-details]");
   const chipsEl = portfolio.querySelector<HTMLElement>("[data-sheet-chips]");
-  const docsBtn = portfolio.querySelector<HTMLAnchorElement>("[data-sheet-docs]");
+  const openBtn = portfolio.querySelector<HTMLAnchorElement>("[data-sheet-open]");
   const githubBtn = portfolio.querySelector<HTMLAnchorElement>("[data-sheet-github]");
   const prevBtn = portfolio.querySelector<HTMLButtonElement>("[data-sheet-prev]");
   const nextBtn = portfolio.querySelector<HTMLButtonElement>("[data-sheet-next]");
 
-  type Mode = "gallery" | "project" | "about" | "index";
+  type Mode = "gallery" | "project";
   let mode: Mode = "gallery";
   let activeProjectIndex = 0;
-  let activeKey: string | null = null;
 
   const setHash = (value: string | null) => {
     const target = value ? `#${value}` : `${window.location.pathname}${window.location.search}`;
-    const current = window.location.hash ? window.location.hash : `${window.location.pathname}${window.location.search}`;
+    const current = window.location.hash
+      ? window.location.hash
+      : `${window.location.pathname}${window.location.search}`;
     if (current !== target) {
       history.replaceState(null, "", target);
     }
   };
 
   const syncSidebar = (key: string | null) => {
-    activeKey = key;
     if (key) {
       narrative.setAttribute("data-open", key);
       portfolio.setAttribute("data-open", key);
@@ -89,6 +86,9 @@ if (portfolio && narrative && dataScript) {
       const isMatch = key !== null && item.dataset.navItem === key;
       item.toggleAttribute("data-active", isMatch);
       item.setAttribute("aria-pressed", isMatch ? "true" : "false");
+      if (isMatch) {
+        item.scrollIntoView({ block: "nearest" });
+      }
     }
   };
 
@@ -99,7 +99,6 @@ if (portfolio && narrative && dataScript) {
       const isActive = name === nextMode;
       el.hidden = !isActive;
       if (isActive) {
-        // Retrigger subtle entrance transition
         el.classList.remove("is-entering");
         void el.offsetWidth;
         el.classList.add("is-entering");
@@ -127,26 +126,13 @@ if (portfolio && narrative && dataScript) {
     }
 
     if (primaryEl) {
-      if (project.hasDocs && project.docsHref) {
-        primaryEl.textContent = "Documentation";
-        primaryEl.href = project.docsHref;
-        primaryEl.removeAttribute("target");
-        primaryEl.removeAttribute("rel");
-      } else {
-        primaryEl.textContent = "GitHub";
-        primaryEl.href = project.repoUrl;
-        primaryEl.setAttribute("target", "_blank");
-        primaryEl.setAttribute("rel", "noreferrer");
-      }
+      primaryEl.textContent = project.hasDocs ? "Documentation" : "Project site";
+      primaryEl.href = project.href;
     }
 
-    if (docsBtn) {
-      if (project.hasDocs && project.docsHref) {
-        docsBtn.href = project.docsHref;
-        docsBtn.hidden = false;
-      } else {
-        docsBtn.hidden = true;
-      }
+    if (openBtn) {
+      openBtn.href = project.href;
+      openBtn.textContent = project.hasDocs ? "Read documentation →" : "Open project →";
     }
 
     if (githubBtn) {
@@ -169,11 +155,7 @@ if (portfolio && narrative && dataScript) {
       }
     }
 
-    // Highlight matching item in sidebar if it's a featured project, otherwise highlight index
-    const hasSidebarRow = Boolean(
-      narrative.querySelector(`[data-nav-item="${CSS.escape(project.id)}"]`),
-    );
-    syncSidebar(hasSidebarRow ? project.id : "index");
+    syncSidebar(project.id);
     showView("project");
     if (updateUrl) setHash(project.id);
   };
@@ -182,26 +164,6 @@ if (portfolio && narrative && dataScript) {
     syncSidebar(null);
     showView("gallery");
     if (updateUrl) setHash(null);
-  };
-
-  const openAbout = (updateUrl = true) => {
-    if (mode === "about" && updateUrl) {
-      openGallery(true);
-      return;
-    }
-    syncSidebar("about");
-    showView("about");
-    if (updateUrl) setHash("about");
-  };
-
-  const openIndex = (updateUrl = true) => {
-    if (mode === "index" && updateUrl) {
-      openGallery(true);
-      return;
-    }
-    syncSidebar("index");
-    showView("index");
-    if (updateUrl) setHash("index");
   };
 
   const openProjectById = (id: string, toggleIfSame = false, updateUrl = true) => {
@@ -225,16 +187,6 @@ if (portfolio && narrative && dataScript) {
     });
   }
 
-  const aboutTriggers = portfolio.querySelectorAll<HTMLElement>("[data-open-about]");
-  for (const trigger of aboutTriggers) {
-    trigger.addEventListener("click", () => openAbout(true));
-  }
-
-  const indexTriggers = portfolio.querySelectorAll<HTMLElement>("[data-open-index]");
-  for (const trigger of indexTriggers) {
-    trigger.addEventListener("click", () => openIndex(true));
-  }
-
   const closeTriggers = portfolio.querySelectorAll<HTMLElement>("[data-close-sheet]");
   for (const trigger of closeTriggers) {
     trigger.addEventListener("click", () => openGallery(true));
@@ -250,47 +202,20 @@ if (portfolio && narrative && dataScript) {
     if (event.key === "Escape") {
       event.preventDefault();
       openGallery(true);
-    } else if (mode === "project" && event.key === "ArrowLeft") {
+    } else if (event.key === "ArrowLeft") {
       event.preventDefault();
       renderProject(activeProjectIndex - 1, true);
-    } else if (mode === "project" && event.key === "ArrowRight") {
+    } else if (event.key === "ArrowRight") {
       event.preventDefault();
       renderProject(activeProjectIndex + 1, true);
     }
   });
-
-  // Inline Index filters
-  const filterButtons = portfolio.querySelectorAll<HTMLButtonElement>("[data-filter]");
-  const indexRows = portfolio.querySelectorAll<HTMLElement>("[data-index-row]");
-
-  for (const button of filterButtons) {
-    button.addEventListener("click", () => {
-      const filter = button.dataset.filter ?? "all";
-      for (const btn of filterButtons) {
-        btn.setAttribute("aria-pressed", btn === button ? "true" : "false");
-      }
-      for (const row of indexRows) {
-        const matches =
-          filter === "all" ||
-          (filter === "docs" ? row.dataset.kind === "docs" : row.dataset.lang === filter);
-        row.hidden = !matches;
-      }
-    });
-  }
 
   // Initial route from URL hash
   const syncFromHash = () => {
     const raw = window.location.hash.replace(/^#/, "").trim();
     if (!raw) {
       if (mode !== "gallery") openGallery(false);
-      return;
-    }
-    if (raw === "about") {
-      openAbout(false);
-      return;
-    }
-    if (raw === "index") {
-      openIndex(false);
       return;
     }
     const idx = projects.findIndex((p) => p.id === raw);
